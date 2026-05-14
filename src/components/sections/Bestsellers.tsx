@@ -36,7 +36,7 @@ const BESTSELLERS = [
     productImage: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?q=80&w=1200&auto=format&fit=crop",
     ingredient: "Colloidal Oatmeal & Glycerin",
     ingredientDesc: "Draws in moisture while washing away the day's debris.",
-    ingredientImage: "https://images.unsplash.com/photo-1574315042823-3882a1768d6d?q=80&w=1200&auto=format&fit=crop",
+    ingredientImage: "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?q=80&w=1200&auto=format&fit=crop",
     color: "bg-ira-cream",
     textColor: "text-ira-deep"
   }
