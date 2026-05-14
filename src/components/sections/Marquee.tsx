@@ -12,7 +12,7 @@ export function Marquee() {
         transition={{
           repeat: Infinity,
           ease: "linear",
-          duration: 10,
+          duration: 35,
         }}
         className="flex shrink-0 items-center gap-12 px-6"
       >

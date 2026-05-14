@@ -21,14 +21,13 @@ export function Navbar() {
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          isScrolled ? "bg-ira-cream/80 backdrop-blur-md shadow-sm py-4" : "bg-transparent py-6"
-        }`}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled ? "bg-ira-cream/80 backdrop-blur-md shadow-sm py-4" : "bg-transparent py-6"
+          }`}
       >
         <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="text-2xl font-display font-semibold tracking-widest text-ira-deep z-50">
-            IRA.
+            IRA
           </Link>
 
           {/* Desktop Nav */}
@@ -58,7 +57,7 @@ export function Navbar() {
                 0
               </span>
             </button>
-            <button 
+            <button
               className="md:hidden text-ira-deep"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             >

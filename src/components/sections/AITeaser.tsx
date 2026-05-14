@@ -23,7 +23,7 @@ export function AITeaser() {
             </div>
             
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-display text-ira-deep leading-tight mb-6 text-balance">
-              Don't guess. <br />
+              Don&apos;t guess. <br />
               <span className="italic text-ira-warm-tan">Know</span> your skin.
             </h2>
             
@@ -33,7 +33,7 @@ export function AITeaser() {
             
             <Button size="lg" className="gap-2">
               <ScanFace size={20} />
-              Scan Your Skin — It's Free
+              Scan Your Skin — It&apos;s Free
             </Button>
           </motion.div>
 
@@ -54,14 +54,20 @@ export function AITeaser() {
                 {/* Mock UI inside the phone */}
                 <div className="flex-1 flex flex-col items-center justify-center relative">
                   <motion.div 
-                    animate={{ scale: [1, 1.05, 1] }}
-                    transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                    className="w-48 h-48 rounded-full border border-dashed border-ira-warm-tan/50 flex items-center justify-center relative"
+                    animate={{ scale: [1, 1.02, 1] }}
+                    transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                    className="w-48 h-48 rounded-full border border-dashed border-ira-warm-tan/30 flex items-center justify-center relative"
                   >
-                    <div className="absolute inset-0 bg-ira-warm-tan/10 rounded-full animate-pulse" />
+                    <div className="absolute inset-0 bg-ira-warm-tan/5 rounded-full" />
                     <ScanFace size={64} className="text-ira-warm-tan relative z-10" />
                   </motion.div>
-                  <p className="mt-8 font-sans font-medium text-ira-deep animate-pulse">Analyzing skin texture...</p>
+                  <motion.p 
+                    animate={{ opacity: [0.6, 1, 0.6] }}
+                    transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                    className="mt-8 font-sans font-medium text-ira-deep"
+                  >
+                    Analyzing skin texture...
+                  </motion.p>
                 </div>
                 
                 {/* Mock Results Sheet pop-up */}

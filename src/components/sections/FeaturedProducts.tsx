@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
+import Image from "next/image";
 
 const MOCK_PRODUCTS = [
   {
@@ -64,11 +65,13 @@ export function FeaturedProducts() {
               transition={{ duration: 0.6, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="group cursor-pointer"
             >
-              <div className="relative aspect-[4/5] bg-ira-white rounded-2xl overflow-hidden mb-4 shadow-sm transition-transform duration-500 ease-out group-hover:shadow-xl group-hover:-translate-y-2">
-                <img 
+              <div className="relative aspect-[4/5] bg-ira-white rounded-2xl overflow-hidden mb-4 shadow-sm transition-all duration-700 ease-out group-hover:shadow-md group-hover:-translate-y-1">
+                <Image 
                   src={product.image} 
                   alt={product.name} 
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  fill
+                  className="object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.03]"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
                 />
                 
                 {/* Badges */}
