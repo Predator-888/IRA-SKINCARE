@@ -1,5 +1,3 @@
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { Bestsellers } from "@/components/sections/Bestsellers";
 import { Marquee } from "@/components/sections/Marquee";
@@ -10,19 +8,15 @@ import { PageTransition } from "@/components/ui/PageTransition";
 
 export default function Home() {
   return (
-    <>
-      <Navbar />
-      <PageTransition>
-        <main className="flex-1 bg-ira-cream">
-          <Hero />
-          <Bestsellers />
-          <Marquee />
-          <AITeaser />
-          <FeaturedProducts />
-          <HowItWorks />
-        </main>
-      </PageTransition>
-      <Footer />
-    </>
+    <PageTransition>
+      <div className="bg-ira-cream">
+        <Hero />
+        <Bestsellers />
+        <Marquee />
+        <AITeaser />
+        <FeaturedProducts />
+        <HowItWorks />
+      </div>
+    </PageTransition>
   );
 }

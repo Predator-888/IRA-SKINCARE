@@ -49,14 +49,14 @@ Based on the Product Requirements Document (PRD v1.0), here is the prioritized, 
   - [ ] View order history
 
 ## Phase 4: Content & Polish
-- [ ] Set up Sanity.io CMS for blog management
-- [ ] Build Blog Pages (`/blog`)
-  - [ ] Blog card grid with category filtering
-  - [ ] Blog Article Page (`/blog/[slug]`) with contextual product CTAs
-- [ ] SEO & Accessibility
-  - [ ] Implement dynamic OG images
-  - [ ] Add structured schema data (Products, Articles, Breadcrumbs)
-  - [ ] Ensure alt text coverage on all images
+- [x] Set up Sanity.io CMS for blog management
+- [x] Build Blog Pages (`/blog`)
+  - [x] Blog card grid with category filtering
+  - [x] Blog Article Page (`/blog/[slug]`) with contextual product CTAs
+- [x] SEO & Accessibility
+  - [x] Implement dynamic OG images
+  - [x] Add structured schema data (Products, Articles, Breadcrumbs)
+  - [x] Ensure alt text coverage on all images
 - [ ] Performance Optimization
   - [ ] Optimize images (WebP/AVIF)
   - [ ] Ensure Lighthouse score > 90 and all Core Web Vitals are green

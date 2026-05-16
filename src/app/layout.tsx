@@ -21,9 +21,28 @@ const dmsans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "IRA SKINCARE | Premium Skincare for You",
-  description: "Experience our AI-powered skin analysis and personalized product guidance. Bridging the gap between luxury and affordability.",
+  metadataBase: new URL('https://ira-skincare.com'),
+  title: "IRA SKINCARE | Premium AI-Powered Skincare",
+  description: "Experience our advanced AI-powered skin analysis and discover a deeply personalized, premium skincare routine tailored to your unique biology.",
+  openGraph: {
+    title: "IRA SKINCARE | Premium AI-Powered Skincare",
+    description: "Bridging the gap between luxury, affordability, and artificial intelligence.",
+    url: 'https://ira-skincare.com',
+    siteName: 'IRA SKINCARE',
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'IRA SKINCARE | Premium AI-Powered Skincare',
+    description: 'Bridging the gap between luxury, affordability, and artificial intelligence.',
+  },
 };
+
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { CartDrawer } from "@/components/cart/CartDrawer";
+import { AuthProvider } from "@/components/providers/AuthProvider";
 
 export default function RootLayout({
   children,
@@ -35,7 +54,12 @@ export default function RootLayout({
       <body
         className={`${cormorant.variable} ${playfair.variable} ${dmsans.variable} font-sans bg-ira-cream text-ira-deep antialiased selection:bg-ira-blush selection:text-ira-deep min-h-screen flex flex-col`}
       >
-        {children}
+        <AuthProvider>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <CartDrawer />
+          <Footer />
+        </AuthProvider>
       </body>
     </html>
   );

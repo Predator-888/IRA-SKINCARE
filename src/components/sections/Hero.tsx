@@ -2,8 +2,6 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Button } from "@/components/ui/Button";
-import Image from "next/image";
-
 export function Hero() {
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 1000], [0, 300]);
@@ -11,18 +9,19 @@ export function Hero() {
 
   return (
     <section className="relative h-screen flex items-center justify-center overflow-hidden bg-ira-cream">
-      {/* Parallax Background */}
+      {/* Video Background */}
       <motion.div 
         style={{ y, opacity }}
-        className="absolute inset-0 z-0"
+        className="absolute inset-0 z-0 bg-ira-beige"
       >
-        <div className="absolute inset-0 bg-white/40 z-10" />
-        <Image 
-          src="/images/hero-bg.png" 
-          alt="Premium Skincare Routine" 
-          fill
-          priority
-          className="object-cover"
+        <div className="absolute inset-0 bg-ira-deep/30 z-10 mix-blend-multiply" />
+        <video 
+          src="https://cdn.pixabay.com/video/2021/08/21/85848-591390453_large.mp4" 
+          autoPlay 
+          loop 
+          muted 
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover"
         />
       </motion.div>
 

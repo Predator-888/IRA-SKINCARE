@@ -5,11 +5,20 @@ import Link from "next/link";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { ShoppingBag, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { useCartStore } from "@/store/useCartStore";
+import { useSession, signIn, signOut } from "next-auth/react";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = React.useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
   const { scrollY } = useScroll();
+  const { toggleCart, getCartCount } = useCartStore();
+  const { data: session } = useSession();
+  const [isMounted, setIsMounted] = React.useState(false);
+
+  React.useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     setIsScrolled(latest > 50);
@@ -48,14 +57,29 @@ export function Navbar() {
 
           {/* Icons / CTAs */}
           <div className="flex items-center gap-4 z-50">
-            <Button variant="ghost" size="sm" className="hidden md:flex">
-              Log In
-            </Button>
-            <button className="text-ira-deep hover:text-ira-warm-tan transition-colors relative">
+            {session ? (
+              <div className="hidden md:flex items-center gap-3">
+                <span className="text-sm font-sans text-ira-deep/80">Hi, {session.user?.name?.split(' ')[0]}</span>
+                <Button variant="ghost" size="sm" onClick={() => signOut()}>
+                  Log Out
+                </Button>
+              </div>
+            ) : (
+              <Button variant="ghost" size="sm" className="hidden md:flex" onClick={() => signIn('google')}>
+                Log In
+              </Button>
+            )}
+            
+            <button 
+              className="text-ira-deep hover:text-ira-warm-tan transition-colors relative"
+              onClick={toggleCart}
+            >
               <ShoppingBag size={20} />
-              <span className="absolute -top-1 -right-2 bg-ira-blush text-ira-deep text-[10px] font-bold h-4 w-4 rounded-full flex items-center justify-center">
-                0
-              </span>
+              {isMounted && getCartCount() > 0 && (
+                <span className="absolute -top-1 -right-2 bg-ira-blush text-ira-deep text-[10px] font-bold h-4 w-4 rounded-full flex items-center justify-center">
+                  {getCartCount()}
+                </span>
+              )}
             </button>
             <button
               className="md:hidden text-ira-deep"
