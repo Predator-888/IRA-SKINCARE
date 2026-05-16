@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next';
-import { client } from '@/sanity/client';
+import { client, isSanityConfigured } from '@/sanity/client';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://ira-skincare.com';
@@ -11,8 +11,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     _updatedAt
   }`;
   
-  const posts = await client.fetch(postsQuery);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  let posts: any[] = [];
+  
+  if (isSanityConfigured) {
+    try {
+      posts = await client.fetch(postsQuery);
+    } catch (error) {
+      console.warn('Failed to fetch Sanity posts for sitemap. Using empty array.', error instanceof Error ? error.message : error);
+    }
+  }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const blogUrls = posts.map((post: any) => ({
     url: `${baseUrl}/blog/${post.slug}`,
     lastModified: new Date(post._updatedAt || post.publishedAt),

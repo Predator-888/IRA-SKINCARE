@@ -1,4 +1,4 @@
-import { client, urlFor } from "@/sanity/client";
+import { client, urlFor, isSanityConfigured } from "@/sanity/client";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
@@ -11,15 +11,24 @@ export const metadata = {
 };
 
 async function getCategories() {
+  if (!isSanityConfigured) return [];
+
   const query = `*[_type == "category"] | order(title asc) {
     _id,
     title,
     "slug": slug.current
   }`;
-  return client.fetch(query);
+  try {
+    return await client.fetch(query);
+  } catch (error) {
+    console.warn("Failed to fetch Sanity categories", error instanceof Error ? error.message : error);
+    return [];
+  }
 }
 
 async function getPosts(categorySlug?: string) {
+  if (!isSanityConfigured) return [];
+
   let query = `*[_type == "post"] | order(publishedAt desc) {
     _id,
     title,
@@ -48,7 +57,12 @@ async function getPosts(categorySlug?: string) {
     }`;
   }
   
-  return client.fetch(query, categorySlug ? { categorySlug } : {});
+  try {
+    return await client.fetch(query, categorySlug ? { categorySlug } : {});
+  } catch (error) {
+    console.warn("Failed to fetch Sanity posts", error instanceof Error ? error.message : error);
+    return [];
+  }
 }
 
 export default async function BlogPage({ searchParams }: { searchParams: { category?: string } }) {
@@ -101,7 +115,7 @@ export default async function BlogPage({ searchParams }: { searchParams: { categ
         {posts.length === 0 ? (
           <div className="text-center py-20 bg-white rounded-2xl shadow-sm border border-ira-deep/5">
             <h2 className="font-display text-2xl text-ira-deep mb-2">No Articles Found</h2>
-            <p className="font-sans text-ira-deep/60">We couldn't find any articles for this category.</p>
+            <p className="font-sans text-ira-deep/60">We couldn&apos;t find any articles for this category.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

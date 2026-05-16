@@ -1,4 +1,4 @@
-import { client, urlFor } from "@/sanity/client";
+import { client, urlFor, isSanityConfigured } from "@/sanity/client";
 import Image from "next/image";
 import Link from "next/link";
 import { PortableText } from '@portabletext/react';
@@ -9,8 +9,15 @@ import { Metadata } from "next";
 export const revalidate = 60;
 
 async function getPost(slug: string) {
+  if (!isSanityConfigured) return null;
+
   const query = `*[_type == "post" && slug.current == $slug][0]`;
-  return client.fetch(query, { slug });
+  try {
+    return await client.fetch(query, { slug });
+  } catch (error) {
+    console.warn("Failed to fetch Sanity post", error instanceof Error ? error.message : error);
+    return null;
+  }
 }
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
