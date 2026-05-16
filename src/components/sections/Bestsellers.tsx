@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 const BESTSELLERS = [
   {
@@ -43,6 +44,7 @@ const BESTSELLERS = [
 ];
 
 export function Bestsellers() {
+  const router = useRouter();
   return (
     <section className="flex flex-col w-full">
       {BESTSELLERS.map((product, index) => (
@@ -75,7 +77,10 @@ export function Bestsellers() {
                     <p className="font-sans text-xs tracking-widest uppercase opacity-60 mb-2">Hover for Hero Ingredient</p>
                     <h3 className="text-2xl font-display">{product.ingredient}</h3>
                   </div>
-                  <span className="text-sm font-sans underline underline-offset-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                  <span 
+                    className="text-sm font-sans underline underline-offset-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 cursor-pointer"
+                    onClick={() => router.push('/shop')}
+                  >
                     Discover More
                   </span>
                 </div>

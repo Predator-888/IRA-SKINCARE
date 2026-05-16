@@ -2,7 +2,9 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Button } from "@/components/ui/Button";
+import { useRouter } from "next/navigation";
 export function Hero() {
+  const router = useRouter();
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 1000], [0, 300]);
   const opacity = useTransform(scrollY, [0, 500], [1, 0]);
@@ -16,7 +18,7 @@ export function Hero() {
       >
         <div className="absolute inset-0 bg-ira-deep/30 z-10 mix-blend-multiply" />
         <video 
-          src="https://cdn.pixabay.com/video/2021/08/21/85848-591390453_large.mp4" 
+          src="/videos/hero-bg.mp4" 
           autoPlay 
           loop 
           muted 
@@ -51,10 +53,10 @@ export function Hero() {
           transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1], delay: 0.6 }}
           className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto"
         >
-          <Button variant="primary" size="lg" className="w-full sm:w-auto text-ira-cream bg-ira-deep hover:bg-ira-deep/90">
+          <Button variant="primary" size="lg" className="w-full sm:w-auto text-ira-cream bg-ira-deep hover:bg-ira-deep/90" onClick={() => router.push('/skin-ai')}>
             Discover Your Skin
           </Button>
-          <Button variant="outline" size="lg" className="w-full sm:w-auto text-ira-deep border-ira-deep hover:bg-ira-deep hover:text-ira-cream">
+          <Button variant="outline" size="lg" className="w-full sm:w-auto text-ira-deep border-ira-deep hover:bg-ira-deep hover:text-ira-cream" onClick={() => router.push('/shop')}>
             Shop Collection
           </Button>
         </motion.div>

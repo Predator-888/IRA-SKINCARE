@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 const MOCK_PRODUCTS = [
   {
@@ -40,6 +41,7 @@ const MOCK_PRODUCTS = [
 ];
 
 export function FeaturedProducts() {
+  const router = useRouter();
   return (
     <section className="py-24 md:py-32 bg-ira-beige/30">
       <div className="container mx-auto px-6 md:px-12">
@@ -50,7 +52,7 @@ export function FeaturedProducts() {
               Discover our most loved formulas, designed to bridge the gap between luxury results and accessible prices.
             </p>
           </div>
-          <Button variant="outline" className="hidden md:inline-flex">
+          <Button variant="outline" className="hidden md:inline-flex" onClick={() => router.push('/shop')}>
             Shop All Products
           </Button>
         </div>
@@ -64,6 +66,7 @@ export function FeaturedProducts() {
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="group cursor-pointer"
+              onClick={() => router.push('/shop')}
             >
               <div className="relative aspect-[4/5] bg-ira-white rounded-2xl overflow-hidden mb-4 shadow-sm transition-all duration-700 ease-out group-hover:shadow-md group-hover:-translate-y-1">
                 <Image 
@@ -103,7 +106,7 @@ export function FeaturedProducts() {
         </div>
 
         <div className="mt-10 md:hidden flex justify-center">
-          <Button variant="outline" className="w-full">
+          <Button variant="outline" className="w-full" onClick={() => router.push('/shop')}>
             Shop All Products
           </Button>
         </div>

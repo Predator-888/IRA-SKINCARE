@@ -3,8 +3,10 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { ScanFace, Sparkles } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 export function AITeaser() {
+  const router = useRouter();
   return (
     <section className="py-24 md:py-32 bg-ira-cream overflow-hidden">
       <div className="container mx-auto px-6 md:px-12">
@@ -31,7 +33,7 @@ export function AITeaser() {
               Experience our free, instant, AI-powered skin consultation. Simply snap a photo, and our vision AI will analyze your tone, texture, and concerns to build your perfect routine.
             </p>
             
-            <Button size="lg" className="gap-2">
+            <Button size="lg" className="gap-2" onClick={() => router.push('/skin-ai')}>
               <ScanFace size={20} />
               Scan Your Skin — It&apos;s Free
             </Button>
