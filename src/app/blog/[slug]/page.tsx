@@ -5,6 +5,7 @@ import { PortableText } from '@portabletext/react';
 import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 export const revalidate = 60;
 
@@ -129,9 +130,12 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
       
       <article className="container mx-auto px-6 md:px-12 max-w-4xl">
         
-        <Link href="/blog" className="inline-flex items-center text-sm font-sans text-ira-deep/60 hover:text-ira-deep transition-colors mb-12">
-          <ArrowLeft size={16} className="mr-2" /> Back to Journal
-        </Link>
+        <div className="mb-12">
+          <Breadcrumbs items={[
+            { label: 'Journal', href: '/blog' },
+            { label: post.title }
+          ]} />
+        </div>
 
         {/* Header */}
         <header className="mb-16 text-center">

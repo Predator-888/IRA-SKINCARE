@@ -10,6 +10,7 @@ export interface Product {
   ingredients: string[];
   image: string;
   hoverImage: string;
+  inStock?: boolean;
 }
 
 export const products: Product[] = [
@@ -38,6 +39,7 @@ export const products: Product[] = [
     ingredients: ['Salicylic Acid', 'Tea Tree Extract', 'Niacinamide'],
     image: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&q=80&w=800',
     hoverImage: 'https://images.unsplash.com/photo-1620916297397-a4a5402a3c6c?auto=format&fit=crop&q=80&w=800',
+    inStock: false,
   },
   {
     id: 'prod_3',

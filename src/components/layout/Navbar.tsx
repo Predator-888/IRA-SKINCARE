@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
-import { ShoppingBag, Menu, X } from "lucide-react";
+import { ShoppingBag, Menu, X, Search } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { useCartStore } from "@/store/useCartStore";
 import { useSession, signIn, signOut } from "next-auth/react";
@@ -11,6 +11,8 @@ import { useSession, signIn, signOut } from "next-auth/react";
 export function Navbar() {
   const [isScrolled, setIsScrolled] = React.useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
+  const [isSearchOpen, setIsSearchOpen] = React.useState(false);
+  const [searchQuery, setSearchQuery] = React.useState("");
   const { scrollY } = useScroll();
   const { toggleCart, getCartCount } = useCartStore();
   const { data: session } = useSession();
@@ -70,6 +72,33 @@ export function Navbar() {
               </Button>
             )}
             
+            <div className="flex items-center gap-2">
+              {isSearchOpen && (
+                <motion.div
+                  initial={{ width: 0, opacity: 0 }}
+                  animate={{ width: 200, opacity: 1 }}
+                  exit={{ width: 0, opacity: 0 }}
+                  className="hidden md:block"
+                >
+                  <input
+                    type="text"
+                    placeholder="Search..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full bg-transparent border-b border-ira-deep/20 text-sm focus:outline-none focus:border-ira-deep py-1 px-2 text-ira-deep placeholder:text-ira-deep/40"
+                    autoFocus
+                  />
+                </motion.div>
+              )}
+              <button 
+                className="text-ira-deep hover:text-ira-warm-tan transition-colors"
+                onClick={() => setIsSearchOpen(!isSearchOpen)}
+                aria-label="Toggle search"
+              >
+                <Search size={20} />
+              </button>
+            </div>
+
             <button 
               className="text-ira-deep hover:text-ira-warm-tan transition-colors relative"
               onClick={toggleCart}

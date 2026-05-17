@@ -29,6 +29,15 @@ const config: Config = {
       transitionTimingFunction: {
         cinematic: "cubic-bezier(0.16, 1, 0.3, 1)",
       },
+      animation: {
+        marquee: "marquee 25s linear infinite",
+      },
+      keyframes: {
+        marquee: {
+          "0%": { transform: "translateX(0%)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
+      },
     },
   },
   plugins: [],

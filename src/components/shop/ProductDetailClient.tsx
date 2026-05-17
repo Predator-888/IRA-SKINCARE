@@ -8,6 +8,10 @@ import { Product } from "@/lib/data/products";
 import { Button } from "@/components/ui/Button";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { RestockReminder } from "@/components/shop/RestockReminder";
+import { IngredientDecoder } from "@/components/shop/IngredientDecoder";
+import { ProductReviews } from "@/components/shop/ProductReviews";
 
 interface Props {
   product: Product;
@@ -30,12 +34,10 @@ export function ProductDetailClient({ product }: Props) {
   return (
     <div className="bg-ira-cream min-h-screen pt-24 pb-24">
       <div className="container mx-auto px-6 md:px-12">
-        {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-sm text-ira-deep/60 mb-10 font-sans">
-          <Link href="/shop" className="hover:text-ira-deep transition-colors">Shop</Link>
-          <ChevronRight size={14} />
-          <span className="text-ira-deep font-medium">{product.name}</span>
-        </nav>
+        <Breadcrumbs items={[
+          { label: 'Shop', href: '/shop' },
+          { label: product.name }
+        ]} />
 
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-24">
           {/* Image Section */}
@@ -102,31 +104,28 @@ export function ProductDetailClient({ product }: Props) {
               </div>
 
               <div className="flex flex-col sm:flex-row gap-4 mb-12">
-                <Button 
-                  variant="primary" 
-                  size="lg" 
-                  className="w-full sm:flex-1"
-                  onClick={handleAddToCart}
-                >
-                  Add to Cart
-                </Button>
+                {product.inStock === false ? (
+                  <RestockReminder />
+                ) : (
+                  <Button 
+                    variant="primary" 
+                    size="lg" 
+                    className="w-full sm:flex-1"
+                    onClick={handleAddToCart}
+                  >
+                    Add to Cart
+                  </Button>
+                )}
               </div>
 
-              {/* Ingredients Accordion */}
-              <div>
-                <h3 className="font-display text-xl text-ira-deep mb-4 border-b border-ira-deep/10 pb-2">Key Ingredients</h3>
-                <ul className="space-y-3">
-                  {product.ingredients.map((ing) => (
-                    <li key={ing} className="flex items-center gap-3 text-ira-deep/80 font-sans">
-                      <div className="w-1.5 h-1.5 rounded-full bg-ira-warm-tan" />
-                      {ing}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {/* Ingredients Decoder */}
+              <IngredientDecoder ingredients={product.ingredients} />
             </motion.div>
           </div>
         </div>
+
+        {/* Real Reviews Section */}
+        <ProductReviews />
       </div>
     </div>
   );
