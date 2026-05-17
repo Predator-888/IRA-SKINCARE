@@ -11,6 +11,8 @@ export interface Product {
   image: string;
   hoverImage: string;
   inStock?: boolean;
+  beforeImage?: string;
+  afterImage?: string;
 }
 
 export const products: Product[] = [
@@ -26,6 +28,8 @@ export const products: Product[] = [
     ingredients: ['Hyaluronic Acid', 'Ceramides', 'Glycerin', 'Aloe Vera'],
     image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800',
     hoverImage: 'https://images.unsplash.com/photo-1620916297397-a4a5402a3c6c?auto=format&fit=crop&q=80&w=800',
+    beforeImage: 'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&q=80&w=800',
+    afterImage: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&q=80&w=800',
   },
   {
     id: 'prod_2',

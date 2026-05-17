@@ -44,23 +44,22 @@ export function BeforeAfterSlider({
         className="object-cover absolute inset-0 pointer-events-none"
       />
 
-      {/* After Image (Clipped) */}
+      {/* After Image (Clipped with clip-path) */}
       <div
-        className="absolute inset-0 overflow-hidden pointer-events-none"
-        style={{ width: `${sliderPosition}%` }}
+        className="absolute inset-0 pointer-events-none"
+        style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
       >
         <Image
           src={afterImage}
           alt={afterLabel}
           fill
-          className="object-cover w-auto max-w-none h-full pointer-events-none"
-          style={{ width: containerRef.current?.getBoundingClientRect().width || '100%' }}
+          className="object-cover pointer-events-none"
         />
       </div>
 
       {/* Slider Handle */}
       <div
-        className="absolute top-0 bottom-0 w-1 bg-white cursor-ew-resize flex items-center justify-center pointer-events-none"
+        className="absolute top-0 bottom-0 w-1 bg-white cursor-ew-resize flex items-center justify-center pointer-events-none z-10"
         style={{ left: `calc(${sliderPosition}% - 2px)` }}
       >
         <div className="w-8 h-8 bg-white rounded-full shadow-lg flex items-center justify-center text-ira-deep">

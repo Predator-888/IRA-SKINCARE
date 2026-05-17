@@ -11,6 +11,7 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { RestockReminder } from "@/components/shop/RestockReminder";
 import { IngredientDecoder } from "@/components/shop/IngredientDecoder";
 import { ProductReviews } from "@/components/shop/ProductReviews";
+import { BeforeAfterSlider } from "@/components/ui/BeforeAfterSlider";
 
 interface Props {
   product: Product;
@@ -122,6 +123,26 @@ export function ProductDetailClient({ product }: Props) {
             </motion.div>
           </div>
         </div>
+
+        {/* Before & After Results Section */}
+        {product.beforeImage && product.afterImage && (
+          <div className="mt-24 mb-12">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl md:text-4xl font-display text-ira-deep mb-4">Real Results</h2>
+              <p className="text-ira-deep/80 font-sans max-w-2xl mx-auto">
+                See the difference our {product.name} can make. Drag the slider to compare before and after.
+              </p>
+            </div>
+            <div className="max-w-3xl mx-auto">
+              <BeforeAfterSlider 
+                beforeImage={product.beforeImage} 
+                afterImage={product.afterImage} 
+                beforeLabel="Before"
+                afterLabel="After 4 Weeks"
+              />
+            </div>
+          </div>
+        )}
 
         {/* Real Reviews Section */}
         <ProductReviews />
