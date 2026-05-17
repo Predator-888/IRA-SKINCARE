@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import Image from "next/image";
 import { GripVertical } from "lucide-react";
 
@@ -10,18 +10,18 @@ interface Props {
   afterLabel?: string;
 }
 
-export function BeforeAfterSlider({ 
-  beforeImage, 
-  afterImage, 
-  beforeLabel = "Before", 
-  afterLabel = "After" 
+export function BeforeAfterSlider({
+  beforeImage,
+  afterImage,
+  beforeLabel = "Before",
+  afterLabel = "After"
 }: Props) {
   const [sliderPosition, setSliderPosition] = useState(50);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const handleDrag = (e: React.MouseEvent | React.TouchEvent | MouseEvent | TouchEvent) => {
     if (!containerRef.current) return;
-    
+
     const rect = containerRef.current.getBoundingClientRect();
     const x = 'touches' in e ? e.touches[0].clientX - rect.left : (e as React.MouseEvent).clientX - rect.left;
     const position = Math.max(0, Math.min(100, (x / rect.width) * 100));
@@ -29,7 +29,7 @@ export function BeforeAfterSlider({
   };
 
   return (
-    <div 
+    <div
       ref={containerRef}
       className="relative w-full aspect-square md:aspect-[4/3] rounded-2xl overflow-hidden cursor-ew-resize select-none"
       onMouseMove={(e) => e.buttons === 1 && handleDrag(e)}
@@ -43,9 +43,9 @@ export function BeforeAfterSlider({
         fill
         className="object-cover absolute inset-0 pointer-events-none"
       />
-      
+
       {/* After Image (Clipped) */}
-      <div 
+      <div
         className="absolute inset-0 overflow-hidden pointer-events-none"
         style={{ width: `${sliderPosition}%` }}
       >
@@ -59,7 +59,7 @@ export function BeforeAfterSlider({
       </div>
 
       {/* Slider Handle */}
-      <div 
+      <div
         className="absolute top-0 bottom-0 w-1 bg-white cursor-ew-resize flex items-center justify-center pointer-events-none"
         style={{ left: `calc(${sliderPosition}% - 2px)` }}
       >

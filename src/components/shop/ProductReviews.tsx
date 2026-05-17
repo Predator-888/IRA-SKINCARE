@@ -28,7 +28,7 @@ export function ProductReviews() {
                 <Star key={i} size={14} fill={i < review.rating ? "currentColor" : "none"} />
               ))}
             </div>
-            <p className="font-sans text-ira-deep/80 text-sm leading-relaxed mb-6 flex-1">"{review.text}"</p>
+            <p className="font-sans text-ira-deep/80 text-sm leading-relaxed mb-6 flex-1">&quot;{review.text}</p>
             <div className="flex items-center justify-between text-xs font-sans border-t border-ira-deep/5 pt-4 mt-auto">
               <div>
                 <span className="font-medium text-ira-deep">{review.name}</span>

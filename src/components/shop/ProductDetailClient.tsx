@@ -7,7 +7,6 @@ import { useCartStore } from "@/store/useCartStore";
 import { Product } from "@/lib/data/products";
 import { Button } from "@/components/ui/Button";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { RestockReminder } from "@/components/shop/RestockReminder";
 import { IngredientDecoder } from "@/components/shop/IngredientDecoder";
@@ -42,7 +41,7 @@ export function ProductDetailClient({ product }: Props) {
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-24">
           {/* Image Section */}
           <div className="lg:w-1/2 flex flex-col gap-4">
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
@@ -63,7 +62,7 @@ export function ProductDetailClient({ product }: Props) {
                   onClick={() => setActiveImage(img)}
                   className={`relative w-24 h-24 rounded-md overflow-hidden border-2 transition-all ${activeImage === img ? 'border-ira-deep' : 'border-transparent opacity-60 hover:opacity-100'}`}
                 >
-                  <Image src={img} alt={`Thumbnail ${i+1}`} fill className="object-cover" />
+                  <Image src={img} alt={`Thumbnail ${i + 1}`} fill className="object-cover" />
                 </button>
               ))}
             </div>
@@ -89,12 +88,12 @@ export function ProductDetailClient({ product }: Props) {
 
               <h1 className="text-4xl md:text-5xl font-display text-ira-deep mb-4">{product.name}</h1>
               <p className="text-2xl font-sans text-ira-deep mb-8">${product.price}</p>
-              
+
               <div className="mb-8 border-t border-b border-ira-deep/10 py-6">
                 <p className="text-ira-deep/80 font-sans leading-relaxed text-lg mb-6">
                   {product.description}
                 </p>
-                
+
                 <div className="bg-ira-deep/5 p-4 rounded-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <span className="text-sm font-medium text-ira-deep">Not sure if this is for you?</span>
                   <Link href="/skin-ai">
@@ -107,9 +106,9 @@ export function ProductDetailClient({ product }: Props) {
                 {product.inStock === false ? (
                   <RestockReminder />
                 ) : (
-                  <Button 
-                    variant="primary" 
-                    size="lg" 
+                  <Button
+                    variant="primary"
+                    size="lg"
                     className="w-full sm:flex-1"
                     onClick={handleAddToCart}
                   >

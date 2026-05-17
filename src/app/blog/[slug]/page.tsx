@@ -2,7 +2,6 @@ import { client, urlFor, isSanityConfigured } from "@/sanity/client";
 import Image from "next/image";
 import Link from "next/link";
 import { PortableText } from '@portabletext/react';
-import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -63,19 +62,19 @@ const ptComponents = {
         <div className="my-12 p-8 rounded-3xl bg-white border border-ira-deep/10 shadow-lg flex flex-col md:flex-row items-center gap-8 group">
           {value.image && (
             <div className="relative w-32 h-32 md:w-48 md:h-48 shrink-0 rounded-2xl overflow-hidden bg-ira-beige border border-ira-deep/5">
-              <Image 
-                src={urlFor(value.image).width(400).height(400).url()} 
-                alt={value.productName || 'Product'} 
-                fill 
-                className="object-cover group-hover:scale-105 transition-transform duration-500" 
+              <Image
+                src={urlFor(value.image).width(400).height(400).url()}
+                alt={value.productName || 'Product'}
+                fill
+                className="object-cover group-hover:scale-105 transition-transform duration-500"
               />
             </div>
           )}
           <div className="flex-1 text-center md:text-left">
             <h3 className="font-display text-2xl text-ira-deep mb-2">{value.productName}</h3>
             <p className="font-sans text-ira-deep/70 mb-6 text-sm">Recommended by our experts for your routine.</p>
-            <Link 
-              href={value.link || '/shop'} 
+            <Link
+              href={value.link || '/shop'}
               className="inline-block px-8 py-3 bg-ira-deep text-white font-sans text-sm rounded-full hover:bg-ira-warm-tan transition-colors"
             >
               {value.buttonText || 'Shop Now'}
@@ -87,15 +86,15 @@ const ptComponents = {
   },
   block: {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    h1: ({children}: any) => <h1 className="font-display text-4xl md:text-5xl text-ira-deep mt-16 mb-6">{children}</h1>,
+    h1: ({ children }: any) => <h1 className="font-display text-4xl md:text-5xl text-ira-deep mt-16 mb-6">{children}</h1>,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    h2: ({children}: any) => <h2 className="font-display text-3xl text-ira-deep mt-12 mb-4">{children}</h2>,
+    h2: ({ children }: any) => <h2 className="font-display text-3xl text-ira-deep mt-12 mb-4">{children}</h2>,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    h3: ({children}: any) => <h3 className="font-display text-2xl text-ira-deep mt-8 mb-4">{children}</h3>,
+    h3: ({ children }: any) => <h3 className="font-display text-2xl text-ira-deep mt-8 mb-4">{children}</h3>,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    normal: ({children}: any) => <p className="font-sans text-lg text-ira-deep/80 leading-relaxed mb-6">{children}</p>,
+    normal: ({ children }: any) => <p className="font-sans text-lg text-ira-deep/80 leading-relaxed mb-6">{children}</p>,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    blockquote: ({children}: any) => <blockquote className="border-l-4 border-ira-deep pl-6 py-2 my-8 italic font-sans text-xl text-ira-deep/70 bg-ira-beige/20">{children}</blockquote>,
+    blockquote: ({ children }: any) => <blockquote className="border-l-4 border-ira-deep pl-6 py-2 my-8 italic font-sans text-xl text-ira-deep/70 bg-ira-beige/20">{children}</blockquote>,
   },
 };
 
@@ -127,9 +126,9 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      
+
       <article className="container mx-auto px-6 md:px-12 max-w-4xl">
-        
+
         <div className="mb-12">
           <Breadcrumbs items={[
             { label: 'Journal', href: '/blog' },
