@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@auth/supabase-adapter": "^1.11.2",
     "@google/genai": "^2.3.0",
     "@portabletext/react": "^3.2.4",
     "@sanity/image-url": "^1.2.0",
@@ -20,6 +21,7 @@
     "next": "14.2.35",
     "next-auth": "^4.24.14",
     "next-sanity": "^9.12.3",
+    "nodemailer": "^7.0.13",
     "react": "^18",
     "react-compiler-runtime": "19.0.0-beta-37ed2a7-20241206",
     "react-dom": "^18",
@@ -31,6 +33,7 @@
   },
   "devDependencies": {
     "@types/node": "^20",
+    "@types/nodemailer": "^8.0.0",
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "eslint": "^8",

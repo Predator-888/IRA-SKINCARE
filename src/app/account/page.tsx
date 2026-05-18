@@ -1,227 +1,119 @@
-"use client";
-
-import { useState } from "react";
-import { useSession, signIn, signOut } from "next-auth/react";
-import { motion } from "framer-motion";
-import { Button, buttonVariants } from "@/components/ui/Button";
+import { Metadata } from "next";
+import { getServerSession } from "next-auth/next";
+import { authOptions } from "@/lib/auth";
+import { redirect } from "next/navigation";
+import Image from "next/image";
+import { Package, Sparkles, Settings } from "lucide-react";
 import Link from "next/link";
-import { User, Package, Heart, LogOut } from "lucide-react";
+import { LogoutButton } from "@/components/auth/LogoutButton";
 
-export default function AccountPage() {
-  const { data: session, status } = useSession();
+export const metadata: Metadata = {
+  title: "My Account | IRA SKINCARE",
+  description: "Manage your profile, orders, and skin analysis history.",
+};
 
-  const [activeTab, setActiveTab] = useState<"profile" | "orders" | "addresses" | "payment">("profile");
-
-  if (status === "loading") {
-    return (
-      <div className="min-h-screen bg-ira-cream pt-32 pb-24 flex items-center justify-center">
-        <div className="animate-pulse w-8 h-8 rounded-full border-2 border-ira-deep border-t-transparent animate-spin" />
-      </div>
-    );
-  }
+export default async function AccountPage() {
+  const session = await getServerSession(authOptions);
 
   if (!session) {
-    return (
-      <main className="min-h-screen bg-ira-cream pt-32 pb-24 flex items-center justify-center px-6">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="max-w-md w-full bg-white p-8 md:p-12 rounded-2xl shadow-xl text-center"
-        >
-          <div className="w-16 h-16 bg-ira-beige rounded-full flex items-center justify-center mx-auto mb-6">
-            <User className="text-ira-deep" size={28} />
-          </div>
-          <h1 className="font-display text-3xl text-ira-deep mb-4">Welcome Back</h1>
-          <p className="font-sans text-ira-deep/70 mb-8">Log in to view your personalized skin profile, access your custom routine, and track your orders.</p>
-          <Button variant="primary" size="lg" className="w-full" onClick={() => signIn('google')}>
-            Sign In with Google
-          </Button>
-        </motion.div>
-      </main>
-    );
+    redirect("/login");
   }
 
+  // Mock data for display purposes
+  const mockOrders = [
+    { id: "#ORD-1092", date: "May 12, 2026", status: "Delivered", total: "$84.00" },
+    { id: "#ORD-0842", date: "Apr 04, 2026", status: "Delivered", total: "$120.00" },
+  ];
+
   return (
-    <main className="min-h-screen bg-ira-cream pt-32 pb-24 px-6 md:px-12">
-      <div className="max-w-5xl mx-auto">
-        
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-          <div>
-            <h1 className="font-display text-4xl text-ira-deep mb-2">My Account</h1>
-            <p className="font-sans text-ira-deep/70">Welcome back, {session.user?.name}</p>
-          </div>
-          <Button variant="outline" onClick={() => signOut()}>
-            <LogOut className="mr-2" size={16} /> Sign Out
-          </Button>
-        </div>
+    <div className="bg-ira-cream min-h-screen pt-32 pb-24">
+      <div className="container mx-auto px-6 md:px-12 max-w-6xl">
+        <div className="flex flex-col md:flex-row gap-12">
+          {/* Sidebar */}
+          <aside className="w-full md:w-1/4 shrink-0">
+            <div className="bg-white p-8 rounded-3xl shadow-sm border border-ira-deep/5 sticky top-24">
+              <div className="flex flex-col items-center text-center mb-8">
+                <div className="w-24 h-24 rounded-full bg-ira-beige overflow-hidden relative mb-4">
+                  {session.user?.image ? (
+                    <Image src={session.user.image} alt={session.user.name || "User"} fill className="object-cover" />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center text-3xl text-ira-deep/50 font-display">
+                      {session.user?.name?.[0]?.toUpperCase() || session.user?.email?.[0]?.toUpperCase()}
+                    </div>
+                  )}
+                </div>
+                <h2 className="font-display text-2xl text-ira-deep">{session.user?.name || "Premium Member"}</h2>
+                <p className="text-sm font-sans text-ira-deep/60 truncate w-full">{session.user?.email}</p>
+              </div>
 
-        <div className="flex flex-col md:flex-row gap-8">
-          
-          {/* Sidebar Menu */}
-          <div className="md:w-64 shrink-0">
-            <div className="bg-white rounded-2xl p-6 shadow-sm border border-ira-deep/5 space-y-2">
-              <button 
-                onClick={() => setActiveTab("profile")}
-                className={`w-full text-left px-4 py-3 rounded-lg text-sm font-sans font-medium transition-colors ${activeTab === "profile" ? "bg-ira-beige/50 text-ira-deep" : "text-ira-deep/70 hover:bg-ira-beige/20"}`}
-              >
-                Profile & Routine
-              </button>
-              <button 
-                onClick={() => setActiveTab("orders")}
-                className={`w-full text-left px-4 py-3 rounded-lg text-sm font-sans font-medium transition-colors ${activeTab === "orders" ? "bg-ira-beige/50 text-ira-deep" : "text-ira-deep/70 hover:bg-ira-beige/20"}`}
-              >
-                Order History
-              </button>
-              <button 
-                onClick={() => setActiveTab("addresses")}
-                className={`w-full text-left px-4 py-3 rounded-lg text-sm font-sans font-medium transition-colors ${activeTab === "addresses" ? "bg-ira-beige/50 text-ira-deep" : "text-ira-deep/70 hover:bg-ira-beige/20"}`}
-              >
-                Saved Addresses
-              </button>
-              <button 
-                onClick={() => setActiveTab("payment")}
-                className={`w-full text-left px-4 py-3 rounded-lg text-sm font-sans font-medium transition-colors ${activeTab === "payment" ? "bg-ira-beige/50 text-ira-deep" : "text-ira-deep/70 hover:bg-ira-beige/20"}`}
-              >
-                Payment Methods
-              </button>
+              <nav className="space-y-2">
+                <a href="#orders" className="flex items-center gap-3 px-4 py-3 bg-ira-beige/30 text-ira-deep font-medium rounded-xl transition-colors">
+                  <Package size={18} /> Orders
+                </a>
+                <a href="#analysis" className="flex items-center gap-3 px-4 py-3 text-ira-deep/70 hover:bg-ira-beige/30 hover:text-ira-deep font-medium rounded-xl transition-colors">
+                  <Sparkles size={18} /> Skin Analysis
+                </a>
+                <a href="#settings" className="flex items-center gap-3 px-4 py-3 text-ira-deep/70 hover:bg-ira-beige/30 hover:text-ira-deep font-medium rounded-xl transition-colors">
+                  <Settings size={18} /> Settings
+                </a>
+                <LogoutButton />
+              </nav>
             </div>
-          </div>
+          </aside>
 
-          {/* Main Content Area */}
-          <div className="flex-1 min-h-[400px]">
-            
-            {activeTab === "profile" && (
-              <motion.div 
-                key="profile"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="space-y-8"
-              >
-                <div className="bg-white rounded-2xl p-8 shadow-sm border border-ira-deep/5 flex items-center gap-6">
-                  <div className="w-20 h-20 bg-ira-beige rounded-full overflow-hidden shrink-0">
-                    {session.user?.image ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={session.user.image} alt="Profile" className="w-full h-full object-cover" />
-                    ) : (
-                      <User className="w-full h-full p-4 text-ira-deep/20" />
-                    )}
-                  </div>
+          {/* Main Content */}
+          <div className="flex-1 space-y-12">
+            <section id="orders">
+              <h3 className="font-display text-3xl text-ira-deep mb-6">Order History</h3>
+              {mockOrders.length > 0 ? (
+                <div className="space-y-4">
+                  {mockOrders.map((order) => (
+                    <div key={order.id} className="bg-white p-6 rounded-2xl border border-ira-deep/5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                      <div>
+                        <p className="font-medium text-ira-deep mb-1">Order {order.id}</p>
+                        <p className="text-sm text-ira-deep/60">{order.date}</p>
+                      </div>
+                      <div className="flex flex-row sm:flex-col justify-between w-full sm:w-auto items-center sm:items-end">
+                        <span className="text-sm font-medium bg-green-50 text-green-700 px-3 py-1 rounded-full">{order.status}</span>
+                        <span className="font-display text-lg text-ira-deep mt-2">{order.total}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="bg-white p-12 rounded-2xl border border-ira-deep/5 text-center">
+                  <Package size={48} className="mx-auto text-ira-deep/20 mb-4" />
+                  <p className="font-display text-xl text-ira-deep mb-2">No orders yet</p>
+                  <p className="text-ira-deep/60 mb-6">When you place an order, it will appear here.</p>
+                  <Link href="/shop" className="text-sm uppercase tracking-widest border-b-2 border-ira-deep pb-1 hover:text-ira-warm-tan hover:border-ira-warm-tan transition-colors">
+                    Start Shopping
+                  </Link>
+                </div>
+              )}
+            </section>
+
+            <section id="analysis">
+              <h3 className="font-display text-3xl text-ira-deep mb-6">Skin Analysis</h3>
+              <div className="bg-ira-deep text-white p-8 rounded-3xl relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+                <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
                   <div>
-                    <h2 className="font-display text-2xl text-ira-deep mb-1">{session.user?.name}</h2>
-                    <p className="font-sans text-ira-deep/60">{session.user?.email}</p>
-                  </div>
-                </div>
-
-                {/* Active Routine (Mocked) */}
-                <div className="bg-white rounded-2xl p-8 shadow-sm border border-ira-deep/5">
-                  <h3 className="font-display text-2xl text-ira-deep mb-6">Your Current Regimen</h3>
-                  <div className="bg-ira-beige/30 rounded-xl p-6 mb-6">
-                    <p className="font-sans text-ira-deep/70 italic mb-4">&quot;Based on your latest AI Analysis, we are prioritizing hydration and barrier repair.&quot;</p>
-                    <div className="space-y-3">
-                      <div className="flex items-center gap-3"><span className="text-xs uppercase tracking-widest bg-white px-2 py-1 rounded shadow-sm text-ira-deep">AM</span> <span className="font-sans text-ira-deep">Luminous Hydration Serum</span></div>
-                      <div className="flex items-center gap-3"><span className="text-xs uppercase tracking-widest bg-white px-2 py-1 rounded shadow-sm text-ira-deep">PM</span> <span className="font-sans text-ira-deep">Barrier Restore Cream</span></div>
-                    </div>
-                  </div>
-                  <div className="flex gap-4">
-                    <Link href="/shop" className={buttonVariants({ variant: "primary" })}>
-                      Shop Recommended Replacements
-                    </Link>
-                    <Link href="/skin-ai" className={buttonVariants({ variant: "outline" })}>
-                      <Heart className="mr-2" size={16} /> Re-take Analysis
+                    <p className="text-white/70 text-sm font-medium tracking-widest uppercase mb-2">Latest Results</p>
+                    <h4 className="font-display text-4xl mb-4">Your Skin Score is <span className="text-ira-warm-tan">85/100</span></h4>
+                    <p className="text-white/80 max-w-md mb-6">Your most recent analysis showed slight texture and mild dehydration. We recommend continuing your Hydrating Routine.</p>
+                    <Link href="/skin-ai" className="inline-flex items-center gap-2 bg-white text-ira-deep px-6 py-3 rounded-full text-sm font-medium hover:bg-ira-beige transition-colors">
+                      <Sparkles size={16} /> Retake Analysis
                     </Link>
                   </div>
-                </div>
-              </motion.div>
-            )}
-
-            {activeTab === "orders" && (
-              <motion.div 
-                key="orders"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="bg-white rounded-2xl p-8 shadow-sm border border-ira-deep/5"
-              >
-                <h3 className="font-display text-2xl text-ira-deep mb-6">Order History</h3>
-                <div className="space-y-4">
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 border border-ira-deep/10 rounded-xl gap-4">
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 bg-ira-beige rounded-md flex items-center justify-center shrink-0">
-                        <Package className="text-ira-deep/40" size={20} />
-                      </div>
-                      <div>
-                        <p className="font-sans text-ira-deep font-medium">Order #IRA-8492</p>
-                        <p className="font-sans text-xs text-ira-deep/60">Placed on Oct 12, 2026</p>
-                      </div>
-                    </div>
-                    <div className="text-left sm:text-right w-full sm:w-auto flex justify-between sm:block">
-                      <p className="font-sans text-ira-deep font-medium">$84.00</p>
-                      <p className="font-sans text-xs text-green-600 font-medium">Delivered</p>
-                    </div>
+                  <div className="w-32 h-32 rounded-full border-4 border-ira-warm-tan/30 flex items-center justify-center shrink-0">
+                    <span className="font-display text-5xl text-white">85</span>
                   </div>
                 </div>
-              </motion.div>
-            )}
-
-            {activeTab === "addresses" && (
-              <motion.div 
-                key="addresses"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="bg-white rounded-2xl p-8 shadow-sm border border-ira-deep/5"
-              >
-                <div className="flex justify-between items-center mb-6">
-                  <h3 className="font-display text-2xl text-ira-deep">Saved Addresses</h3>
-                  <Button variant="outline" size="sm">Add New</Button>
-                </div>
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div className="p-5 border border-ira-deep/10 rounded-xl relative">
-                    <div className="absolute top-4 right-4 text-xs font-semibold uppercase tracking-wider text-ira-sage bg-ira-sage/10 px-2 py-1 rounded">Default</div>
-                    <p className="font-sans font-medium text-ira-deep mb-1">{session.user?.name || "Jane Doe"}</p>
-                    <p className="font-sans text-sm text-ira-deep/70 mb-4">123 Skincare Ave<br/>Suite 400<br/>New York, NY 10001<br/>United States</p>
-                    <div className="flex gap-3">
-                      <button className="text-sm font-medium text-ira-deep underline underline-offset-2">Edit</button>
-                      <button className="text-sm font-medium text-red-500 underline underline-offset-2">Delete</button>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            )}
-
-            {activeTab === "payment" && (
-              <motion.div 
-                key="payment"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="bg-white rounded-2xl p-8 shadow-sm border border-ira-deep/5"
-              >
-                <div className="flex justify-between items-center mb-6">
-                  <h3 className="font-display text-2xl text-ira-deep">Payment Methods</h3>
-                  <Button variant="outline" size="sm">Add New</Button>
-                </div>
-                <div className="space-y-4">
-                  <div className="p-5 border border-ira-deep/10 rounded-xl flex items-center justify-between">
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-8 bg-slate-100 rounded border border-slate-200 flex items-center justify-center text-xs font-bold text-slate-500 italic">VISA</div>
-                      <div>
-                        <p className="font-sans font-medium text-ira-deep">Visa ending in 4242</p>
-                        <p className="font-sans text-xs text-ira-deep/60">Expires 12/2028</p>
-                      </div>
-                    </div>
-                    <div className="text-right">
-                      <div className="text-xs font-semibold uppercase tracking-wider text-ira-sage bg-ira-sage/10 px-2 py-1 rounded inline-block mb-2">Default</div>
-                      <div className="flex gap-3 justify-end">
-                        <button className="text-sm font-medium text-red-500 underline underline-offset-2">Remove</button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            )}
-
+              </div>
+            </section>
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

@@ -6,7 +6,7 @@ import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { ShoppingBag, Menu, X, Search, User } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { useCartStore } from "@/store/useCartStore";
-import { useSession, signIn, signOut } from "next-auth/react";
+import { useSession, signOut } from "next-auth/react";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = React.useState(false);
@@ -70,9 +70,9 @@ export function Navbar() {
                 </Button>
               </div>
             ) : (
-              <Button variant="ghost" size="sm" className="hidden md:flex" onClick={() => signIn('google')}>
+              <Link href="/login" className="hidden md:flex text-sm font-sans font-medium text-ira-deep hover:text-ira-warm-tan transition-colors border border-ira-deep/20 rounded-full px-5 py-2">
                 Log In
-              </Button>
+              </Link>
             )}
             
             <div className="flex items-center gap-2">
