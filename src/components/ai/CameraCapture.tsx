@@ -5,7 +5,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Camera, Upload, Sparkles, AlertCircle, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import Image from "next/image";
-import { supabase } from "@/lib/supabase/client";
 import { AnalysisDashboard } from "./AnalysisDashboard";
 
 export function CameraCapture() {
@@ -17,6 +16,7 @@ export function CameraCapture() {
   const [error, setError] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const cameraInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selected = e.target.files?.[0];
@@ -38,28 +38,30 @@ export function CameraCapture() {
       setIsAnalyzing(true);
       setError(null);
 
-      // 1. Upload to Supabase Storage
-      const fileExt = file.name.split('.').pop();
-      const fileName = `${Math.random().toString(36).substring(2, 15)}_${Date.now()}.${fileExt}`;
-      
-      const { error: uploadError } = await supabase.storage
-        .from('skin-images')
-        .upload(fileName, file);
+      // Convert image to Base64 in the browser
+      const base64Promise = new Promise<{ base64Data: string; mimeType: string }>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          if (reader.result) {
+            resolve({
+              base64Data: (reader.result as string).split(',')[1],
+              mimeType: file.type
+            });
+          } else {
+            reject(new Error("Failed to read image file."));
+          }
+        };
+        reader.onerror = () => reject(new Error("Failed to read image file."));
+        reader.readAsDataURL(file);
+      });
 
-      if (uploadError) {
-        throw new Error("Failed to upload image. Please ensure the Supabase bucket 'skin-images' is public and configured.");
-      }
+      const { base64Data, mimeType } = await base64Promise;
 
-      // Get public URL
-      const { data: { publicUrl } } = supabase.storage
-        .from('skin-images')
-        .getPublicUrl(fileName);
-
-      // 2. Call our API Route to process with Gemini
+      // Call our API Route to process with Gemini
       const response = await fetch('/api/analyze-skin', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ imageUrl: publicUrl, fileName }),
+        body: JSON.stringify({ base64Data, mimeType }),
       });
 
       if (!response.ok) {
@@ -144,10 +146,17 @@ export function CameraCapture() {
                     accept="image/*"
                     capture="user"
                     className="hidden"
+                    ref={cameraInputRef}
+                    onChange={handleFileChange}
+                  />
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
                     ref={fileInputRef}
                     onChange={handleFileChange}
                   />
-                  <Button variant="primary" size="lg" onClick={() => fileInputRef.current?.click()}>
+                  <Button variant="primary" size="lg" onClick={() => cameraInputRef.current?.click()}>
                     <Camera className="mr-2" size={20} /> Take a Selfie
                   </Button>
                   <Button variant="outline" size="lg" onClick={() => fileInputRef.current?.click()}>

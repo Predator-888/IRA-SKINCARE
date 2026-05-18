@@ -21,13 +21,13 @@ const dmsans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://ira-skincare.com'),
+  metadataBase: new URL('https://ira-skincare.vercel.app'),
   title: "IRA SKINCARE | Premium AI-Powered Skincare",
   description: "Experience our advanced AI-powered skin analysis and discover a deeply personalized, premium skincare routine tailored to your unique biology.",
   openGraph: {
     title: "IRA SKINCARE | Premium AI-Powered Skincare",
     description: "Bridging the gap between luxury, affordability, and artificial intelligence.",
-    url: 'https://ira-skincare.com',
+    url: 'https://ira-skincare.vercel.app',
     siteName: 'IRA SKINCARE',
     locale: 'en_US',
     type: 'website',

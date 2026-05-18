@@ -6,6 +6,7 @@ import { products } from "@/lib/data/products";
 import { motion } from "framer-motion";
 
 type FilterState = {
+  searchQuery: string;
   tier: string;
   concern: string;
   skinType: string;
@@ -13,6 +14,7 @@ type FilterState = {
 
 export function ProductGrid() {
   const [filters, setFilters] = useState<FilterState>({
+    searchQuery: '',
     tier: 'All',
     concern: 'All',
     skinType: 'All',
@@ -20,6 +22,7 @@ export function ProductGrid() {
 
   const filteredProducts = useMemo(() => {
     return products.filter((p) => {
+      if (filters.searchQuery && !p.name.toLowerCase().includes(filters.searchQuery.toLowerCase()) && !p.concerns.some(c => c.toLowerCase().includes(filters.searchQuery.toLowerCase())) && !p.ingredients.some(i => i.toLowerCase().includes(filters.searchQuery.toLowerCase()))) return false;
       if (filters.tier !== 'All' && p.tier !== filters.tier) return false;
       if (filters.concern !== 'All' && !p.concerns.includes(filters.concern as never)) return false;
       if (filters.skinType !== 'All' && !p.skinType.includes(filters.skinType as never) && !p.skinType.includes('All')) return false;
@@ -37,6 +40,15 @@ export function ProductGrid() {
       <aside className="w-full md:w-64 shrink-0">
         <div className="sticky top-24 space-y-8">
           <div>
+            <div className="mb-6 relative">
+              <input
+                type="text"
+                placeholder="Search products, ingredients..."
+                value={filters.searchQuery}
+                onChange={(e) => setFilters(prev => ({ ...prev, searchQuery: e.target.value }))}
+                className="w-full bg-white border border-ira-deep/10 rounded-full px-4 py-2 text-sm text-ira-deep focus:outline-none focus:border-ira-deep/30"
+              />
+            </div>
             <h3 className="font-display text-lg text-ira-deep mb-4 border-b border-ira-deep/10 pb-2">Category</h3>
             <div className="space-y-2">
               {tiers.map((tier) => (
@@ -122,7 +134,7 @@ export function ProductGrid() {
             <p className="text-ira-deep font-display text-2xl mb-2">No products found</p>
             <p className="text-ira-deep/60 mb-6 font-sans">Try adjusting your filters to see more results.</p>
             <button 
-              onClick={() => setFilters({ tier: 'All', concern: 'All', skinType: 'All' })}
+              onClick={() => setFilters({ searchQuery: '', tier: 'All', concern: 'All', skinType: 'All' })}
               className="text-sm uppercase tracking-widest border-b border-ira-deep pb-1 text-ira-deep"
             >
               Clear Filters

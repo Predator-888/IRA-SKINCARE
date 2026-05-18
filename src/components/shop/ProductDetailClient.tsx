@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useCartStore } from "@/store/useCartStore";
-import { Product } from "@/lib/data/products";
+import { Product, products } from "@/lib/data/products";
 import { Button } from "@/components/ui/Button";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -20,6 +20,8 @@ interface Props {
 export function ProductDetailClient({ product }: Props) {
   const [activeImage, setActiveImage] = useState(product.image);
   const addItem = useCartStore((state) => state.addItem);
+
+  const suggestedProducts = products.filter(p => p.id !== product.id).slice(0, 2);
 
   const handleAddToCart = () => {
     addItem({
@@ -143,6 +145,30 @@ export function ProductDetailClient({ product }: Props) {
             </div>
           </div>
         )}
+
+        {/* Complete the Routine Section */}
+        <div className="mt-24 mb-12 border-t border-ira-deep/10 pt-24">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-display text-ira-deep mb-4">Complete Your Routine</h2>
+            <p className="text-ira-deep/80 font-sans max-w-2xl mx-auto">
+              Pair this with our other essentials for maximum results.
+            </p>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            {suggestedProducts.map(p => (
+              <Link href={`/shop/${p.slug}`} key={p.id} className="group border border-ira-deep/10 bg-white rounded-2xl p-6 hover:border-ira-deep/30 transition-colors flex gap-6 items-center">
+                <div className="relative w-24 h-24 bg-ira-beige rounded-lg overflow-hidden shrink-0">
+                  <Image src={p.image} alt={p.name} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div>
+                  <h3 className="font-display text-xl text-ira-deep mb-1">{p.name}</h3>
+                  <p className="font-sans text-ira-deep/70 mb-2">${p.price}</p>
+                  <span className="text-sm font-medium text-ira-deep underline underline-offset-4 decoration-ira-warm-tan decoration-2">Shop Now</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
 
         {/* Real Reviews Section */}
         <ProductReviews />
