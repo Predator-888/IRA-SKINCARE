@@ -25,8 +25,8 @@ export function LoginForm() {
       if (result?.error) {
         setMessage({ type: 'error', text: result.error });
       } else {
-        setMessage({ type: 'success', text: "Check your email for the magic link!" });
-        setEmail("");
+        setMessage({ type: 'success', text: "Successfully logged in!" });
+        window.location.href = '/account';
       }
     } catch {
       setMessage({ type: 'error', text: "Something went wrong. Please try again." });

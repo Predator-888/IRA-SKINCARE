@@ -3,8 +3,11 @@ import { GoogleGenAI } from '@google/genai';
 import { products } from '@/lib/data/products';
 
 export async function POST(req: Request) {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  let answers: any = {};
   try {
-    const { answers } = await req.json();
+    const body = await req.json();
+    answers = body.answers;
 
     if (!answers) {
       return NextResponse.json({ error: 'Missing answers' }, { status: 400 });
@@ -62,8 +65,7 @@ export async function POST(req: Request) {
     console.error('Quiz AI Error (falling back to local logic):', error);
     
     // Fallback logic if AI fails (e.g., API key missing)
-    const answers = (await req.clone().json().catch(() => ({})))?.answers || {};
-    const isOily = answers.feeling?.includes("Oily");
+    const isOily = answers?.feeling?.includes("Oily");
     
     // Pick some products from catalog safely
     const cleanser = products.find(p => p.name.toLowerCase().includes('cleanser')) || products[0];

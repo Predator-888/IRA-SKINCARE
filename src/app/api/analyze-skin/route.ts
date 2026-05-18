@@ -6,7 +6,7 @@ import { GoogleGenAI } from '@google/genai';
 export async function POST(req: Request) {
   try {
     if (!process.env.GEMINI_API_KEY) {
-      return NextResponse.json({ error: 'Missing API Keys' }, { status: 500 });
+      throw new Error('Missing API Keys');
     }
 
     const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });

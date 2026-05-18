@@ -18,7 +18,7 @@ export function Hero() {
       >
         <div className="absolute inset-0 bg-ira-deep/30 z-10 mix-blend-multiply" />
         <video 
-          src="/videos/hero-bg.mp4" 
+          src="/videos/Skincare_Video.mp4" 
           autoPlay 
           loop 
           muted 

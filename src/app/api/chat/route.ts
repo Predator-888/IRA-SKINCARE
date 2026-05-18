@@ -48,7 +48,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ reply: rawText });
   } catch (error: unknown) {
     console.error('Chat API Error:', error);
-    // Let the frontend handle the fallback
-    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    // Return a friendly fallback instead of 500
+    return NextResponse.json({ reply: "I'm currently updating my knowledge base! Please explore our Shop or Journal in the meantime." });
   }
 }
