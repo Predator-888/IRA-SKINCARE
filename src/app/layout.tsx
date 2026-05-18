@@ -42,6 +42,7 @@ export const metadata: Metadata = {
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CartDrawer } from "@/components/cart/CartDrawer";
+import { ChatBot } from "@/components/ui/ChatBot";
 import { AuthProvider } from "@/components/providers/AuthProvider";
 
 export default function RootLayout({
@@ -58,6 +59,7 @@ export default function RootLayout({
           <Navbar />
           <main className="flex-1">{children}</main>
           <CartDrawer />
+          <ChatBot />
           <Footer />
         </AuthProvider>
       </body>

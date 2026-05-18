@@ -17,84 +17,903 @@ export interface Product {
 
 export const products: Product[] = [
   {
-    id: 'prod_1',
-    name: 'Luminous Hydration Serum',
-    slug: 'luminous-hydration-serum',
-    price: 45,
-    tier: 'Premium',
-    skinType: ['Dry', 'Combination', 'All'],
-    concerns: ['Dryness', 'Texture'],
-    description: 'A deeply hydrating serum infused with hyaluronic acid and ceramides to plump and restore your skin barrier for a luminous glow.',
-    ingredients: ['Hyaluronic Acid', 'Ceramides', 'Glycerin', 'Aloe Vera'],
-    image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800',
-    hoverImage: 'https://images.unsplash.com/photo-1620916297397-a4a5402a3c6c?auto=format&fit=crop&q=80&w=800',
-    beforeImage: 'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&q=80&w=800',
-    afterImage: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&q=80&w=800',
+    "id": "prod_1",
+    "name": "Clarifying Gel Cleanser",
+    "slug": "clarifying-gel-cleanser",
+    "price": 35,
+    "tier": "Premium",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Dryness",
+      "Texture"
+    ],
+    "description": "Our top-selling cleanser designed for ultimate results.",
+    "ingredients": [
+      "Hyaluronic Acid",
+      "Glycerin",
+      "Aloe Vera"
+    ],
+    "image": "/products/bestseller_cleanser.png",
+    "hoverImage": "/products/bestseller_cleanser.png",
+    "inStock": true
   },
   {
-    id: 'prod_2',
-    name: 'Clarifying Gel Cleanser',
-    slug: 'clarifying-gel-cleanser',
-    price: 18,
-    tier: 'Budget',
-    skinType: ['Oily', 'Combination'],
-    concerns: ['Acne', 'Texture'],
-    description: 'A gentle yet effective gel cleanser that removes impurities without stripping the skin. Formulated with salicylic acid.',
-    ingredients: ['Salicylic Acid', 'Tea Tree Extract', 'Niacinamide'],
-    image: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&q=80&w=800',
-    hoverImage: 'https://images.unsplash.com/photo-1620916297397-a4a5402a3c6c?auto=format&fit=crop&q=80&w=800',
-    inStock: false,
+    "id": "prod_2",
+    "name": "Hydrating Milk Cleanser",
+    "slug": "hydrating-milk-cleanser",
+    "price": 51,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Dryness",
+      "Texture"
+    ],
+    "description": "Our top-selling cleanser designed for ultimate results.",
+    "ingredients": [
+      "Hyaluronic Acid",
+      "Glycerin",
+      "Aloe Vera"
+    ],
+    "image": "/products/bestseller_cleanser.png",
+    "hoverImage": "/products/bestseller_cleanser.png",
+    "inStock": true
   },
   {
-    id: 'prod_3',
-    name: 'Barrier Restore Cream',
-    slug: 'barrier-restore-cream',
-    price: 55,
-    tier: 'Premium',
-    skinType: ['Dry', 'Sensitive'],
-    concerns: ['Dryness', 'Redness'],
-    description: 'A rich, soothing cream designed to repair a compromised skin barrier. Calms redness and locks in moisture all day.',
-    ingredients: ['Squalane', 'Centella Asiatica', 'Colloidal Oatmeal'],
-    image: 'https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&q=80&w=800',
-    hoverImage: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&q=80&w=800',
+    "id": "prod_3",
+    "name": "Luminous Hydration Serum",
+    "slug": "luminous-hydration-serum",
+    "price": 40,
+    "tier": "Premium",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Dryness",
+      "Texture"
+    ],
+    "description": "Our top-selling serum designed for ultimate results.",
+    "ingredients": [
+      "Hyaluronic Acid",
+      "Glycerin",
+      "Aloe Vera"
+    ],
+    "image": "/products/bestseller_serum.png",
+    "hoverImage": "/products/bestseller_serum.png",
+    "inStock": true
   },
   {
-    id: 'prod_4',
-    name: 'Daily Shield SPF 50',
-    slug: 'daily-shield-spf-50',
-    price: 22,
-    tier: 'Budget',
-    skinType: ['All'],
-    concerns: ['Aging'],
-    description: 'A lightweight, invisible daily sunscreen that protects against UVA/UVB rays without leaving a white cast.',
-    ingredients: ['Zinc Oxide', 'Titanium Dioxide', 'Vitamin E'],
-    image: 'https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&q=80&w=800',
-    hoverImage: 'https://images.unsplash.com/photo-1629198688000-71f23e745b6e?auto=format&fit=crop&q=80&w=800',
+    "id": "prod_4",
+    "name": "Vitamin C Glow Serum",
+    "slug": "vitamin-c-glow-serum",
+    "price": 54,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Dryness",
+      "Texture"
+    ],
+    "description": "Our top-selling serum designed for ultimate results.",
+    "ingredients": [
+      "Hyaluronic Acid",
+      "Glycerin",
+      "Aloe Vera"
+    ],
+    "image": "/products/bestseller_serum.png",
+    "hoverImage": "/products/bestseller_serum.png",
+    "inStock": true
   },
   {
-    id: 'prod_5',
-    name: 'Youth Renewal Retinol Oil',
-    slug: 'youth-renewal-retinol-oil',
-    price: 68,
-    tier: 'Premium',
-    skinType: ['Oily', 'Combination', 'Dry'],
-    concerns: ['Aging', 'Texture'],
-    description: 'A potent yet gentle overnight retinol oil that targets fine lines and uneven texture while you sleep.',
-    ingredients: ['Retinol', 'Rosehip Oil', 'Squalane'],
-    image: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&q=80&w=800',
-    hoverImage: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800',
+    "id": "prod_5",
+    "name": "Barrier Restore Cream",
+    "slug": "barrier-restore-cream",
+    "price": 41,
+    "tier": "Premium",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Dryness",
+      "Texture"
+    ],
+    "description": "Our top-selling moisturizer designed for ultimate results.",
+    "ingredients": [
+      "Hyaluronic Acid",
+      "Glycerin",
+      "Aloe Vera"
+    ],
+    "image": "/products/bestseller_moisturizer.png",
+    "hoverImage": "/products/bestseller_moisturizer.png",
+    "inStock": true
   },
   {
-    id: 'prod_6',
-    name: 'Calm & Balance Toner',
-    slug: 'calm-balance-toner',
-    price: 16,
-    tier: 'Budget',
-    skinType: ['Sensitive', 'All'],
-    concerns: ['Redness'],
-    description: 'An alcohol-free soothing toner that preps the skin, balances pH, and provides an immediate calming effect.',
-    ingredients: ['Rose Water', 'Chamomile Extract', 'Panthenol'],
-    image: 'https://images.unsplash.com/photo-1629198688000-71f23e745b6e?auto=format&fit=crop&q=80&w=800',
-    hoverImage: 'https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&q=80&w=800',
+    "id": "prod_6",
+    "name": "Water Gel Moisturizer",
+    "slug": "water-gel-moisturizer",
+    "price": 25,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Dryness",
+      "Texture"
+    ],
+    "description": "Our top-selling moisturizer designed for ultimate results.",
+    "ingredients": [
+      "Hyaluronic Acid",
+      "Glycerin",
+      "Aloe Vera"
+    ],
+    "image": "/products/bestseller_moisturizer.png",
+    "hoverImage": "/products/bestseller_moisturizer.png",
+    "inStock": true
+  },
+  {
+    "id": "prod_7",
+    "name": "Daily Shield SPF 50",
+    "slug": "daily-shield-spf-50",
+    "price": 24,
+    "tier": "Premium",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Dryness",
+      "Texture"
+    ],
+    "description": "Our top-selling sunscreen designed for ultimate results.",
+    "ingredients": [
+      "Hyaluronic Acid",
+      "Glycerin",
+      "Aloe Vera"
+    ],
+    "image": "/products/bestseller_sunscreen.png",
+    "hoverImage": "/products/bestseller_sunscreen.png",
+    "inStock": true
+  },
+  {
+    "id": "prod_8",
+    "name": "Matte Mineral SPF 30",
+    "slug": "matte-mineral-spf-30",
+    "price": 19,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Dryness",
+      "Texture"
+    ],
+    "description": "Our top-selling sunscreen designed for ultimate results.",
+    "ingredients": [
+      "Hyaluronic Acid",
+      "Glycerin",
+      "Aloe Vera"
+    ],
+    "image": "/products/bestseller_sunscreen.png",
+    "hoverImage": "/products/bestseller_sunscreen.png",
+    "inStock": true
+  },
+  {
+    "id": "prod_9",
+    "name": "Calm & Balance Toner",
+    "slug": "calm--balance-toner",
+    "price": 19,
+    "tier": "Premium",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Dryness",
+      "Texture"
+    ],
+    "description": "Our top-selling toner designed for ultimate results.",
+    "ingredients": [
+      "Hyaluronic Acid",
+      "Glycerin",
+      "Aloe Vera"
+    ],
+    "image": "https://images.unsplash.com/photo-1629198688000-71f23e745b6e?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1629198688000-71f23e745b6e?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_10",
+    "name": "Face mask",
+    "slug": "face-mask",
+    "price": 16,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality face mask to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_11",
+    "name": "Ice roller",
+    "slug": "ice-roller",
+    "price": 10,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality ice roller to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_12",
+    "name": "Lip Scrub",
+    "slug": "lip-scrub",
+    "price": 35,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality lip scrub to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_13",
+    "name": "Pore Strip",
+    "slug": "pore-strip",
+    "price": 20,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality pore strip to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_14",
+    "name": "Retinol cream",
+    "slug": "retinol-cream",
+    "price": 19,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality retinol cream to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_15",
+    "name": "Eye Cream",
+    "slug": "eye-cream",
+    "price": 25,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality eye cream to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_16",
+    "name": "Night Cream",
+    "slug": "night-cream",
+    "price": 18,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality night cream to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_17",
+    "name": "Exfoliator",
+    "slug": "exfoliator",
+    "price": 34,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality exfoliator to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_18",
+    "name": "Facial Oil",
+    "slug": "facial-oil",
+    "price": 23,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality facial oil to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_19",
+    "name": "Face Mist",
+    "slug": "face-mist",
+    "price": 35,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality face mist to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_20",
+    "name": "BB Cream",
+    "slug": "bb-cream",
+    "price": 32,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality bb cream to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_21",
+    "name": "Eye Serum",
+    "slug": "eye-serum",
+    "price": 34,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality eye serum to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_22",
+    "name": "Facial Essence",
+    "slug": "facial-essence",
+    "price": 37,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality facial essence to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_23",
+    "name": "Skin balm",
+    "slug": "skin-balm",
+    "price": 18,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality skin balm to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_24",
+    "name": "AHA Serum",
+    "slug": "aha-serum",
+    "price": 33,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality aha serum to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_25",
+    "name": "CC Cream",
+    "slug": "cc-cream",
+    "price": 33,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality cc cream to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_26",
+    "name": "Spot treatment",
+    "slug": "spot-treatment",
+    "price": 32,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality spot treatment to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_27",
+    "name": "Makeup Remover",
+    "slug": "makeup-remover",
+    "price": 16,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality makeup remover to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_28",
+    "name": "Clay Mask",
+    "slug": "clay-mask",
+    "price": 15,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality clay mask to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_29",
+    "name": "Sheet Mask",
+    "slug": "sheet-mask",
+    "price": 18,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality sheet mask to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_30",
+    "name": "Lip Balm",
+    "slug": "lip-balm",
+    "price": 15,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality lip balm to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_31",
+    "name": "Face streaming oil",
+    "slug": "face-streaming-oil",
+    "price": 20,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality face streaming oil to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_32",
+    "name": "Charcoal Mask",
+    "slug": "charcoal-mask",
+    "price": 15,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality charcoal mask to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_33",
+    "name": "Cleansing balm",
+    "slug": "cleansing-balm",
+    "price": 33,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality cleansing balm to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_34",
+    "name": "After sun lotion",
+    "slug": "after-sun-lotion",
+    "price": 21,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality after sun lotion to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_35",
+    "name": "Skin detox water",
+    "slug": "skin-detox-water",
+    "price": 32,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality skin detox water to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_36",
+    "name": "Calming cream",
+    "slug": "calming-cream",
+    "price": 23,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality calming cream to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_37",
+    "name": "Whitening lotion",
+    "slug": "whitening-lotion",
+    "price": 34,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality whitening lotion to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_38",
+    "name": "Pre-Cleanser",
+    "slug": "pre-cleanser",
+    "price": 32,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality pre-cleanser to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_39",
+    "name": "Collagen",
+    "slug": "collagen",
+    "price": 37,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality collagen to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_40",
+    "name": "Dewy Spray",
+    "slug": "dewy-spray",
+    "price": 33,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality dewy spray to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_41",
+    "name": "Face primer",
+    "slug": "face-primer",
+    "price": 28,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality face primer to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
+    "id": "prod_42",
+    "name": "Peel off mask",
+    "slug": "peel-off-mask",
+    "price": 39,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "High-quality peel off mask to enhance your daily skincare routine.",
+    "ingredients": [
+      "Water",
+      "Glycerin"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
   }
 ];

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useSession, signIn, signOut } from "next-auth/react";
 import { motion } from "framer-motion";
 import { Button, buttonVariants } from "@/components/ui/Button";
@@ -8,6 +9,8 @@ import { User, Package, Heart, LogOut } from "lucide-react";
 
 export default function AccountPage() {
   const { data: session, status } = useSession();
+
+  const [activeTab, setActiveTab] = useState<"profile" | "orders" | "addresses" | "payment">("profile");
 
   if (status === "loading") {
     return (
@@ -53,91 +56,168 @@ export default function AccountPage() {
           </Button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="flex flex-col md:flex-row gap-8">
           
-          {/* Profile Card */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="md:col-span-1 bg-white rounded-2xl p-8 shadow-sm border border-ira-deep/5 space-y-6"
-          >
-            <div className="w-20 h-20 bg-ira-beige rounded-full mx-auto overflow-hidden">
-              {session.user?.image ? (
-                <>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={session.user.image} alt="Profile" className="w-full h-full object-cover" />
-                </>
-              ) : (
-                <User className="w-full h-full p-4 text-ira-deep/20" />
-              )}
+          {/* Sidebar Menu */}
+          <div className="md:w-64 shrink-0">
+            <div className="bg-white rounded-2xl p-6 shadow-sm border border-ira-deep/5 space-y-2">
+              <button 
+                onClick={() => setActiveTab("profile")}
+                className={`w-full text-left px-4 py-3 rounded-lg text-sm font-sans font-medium transition-colors ${activeTab === "profile" ? "bg-ira-beige/50 text-ira-deep" : "text-ira-deep/70 hover:bg-ira-beige/20"}`}
+              >
+                Profile & Routine
+              </button>
+              <button 
+                onClick={() => setActiveTab("orders")}
+                className={`w-full text-left px-4 py-3 rounded-lg text-sm font-sans font-medium transition-colors ${activeTab === "orders" ? "bg-ira-beige/50 text-ira-deep" : "text-ira-deep/70 hover:bg-ira-beige/20"}`}
+              >
+                Order History
+              </button>
+              <button 
+                onClick={() => setActiveTab("addresses")}
+                className={`w-full text-left px-4 py-3 rounded-lg text-sm font-sans font-medium transition-colors ${activeTab === "addresses" ? "bg-ira-beige/50 text-ira-deep" : "text-ira-deep/70 hover:bg-ira-beige/20"}`}
+              >
+                Saved Addresses
+              </button>
+              <button 
+                onClick={() => setActiveTab("payment")}
+                className={`w-full text-left px-4 py-3 rounded-lg text-sm font-sans font-medium transition-colors ${activeTab === "payment" ? "bg-ira-beige/50 text-ira-deep" : "text-ira-deep/70 hover:bg-ira-beige/20"}`}
+              >
+                Payment Methods
+              </button>
             </div>
-            <div className="text-center">
-              <h2 className="font-display text-xl text-ira-deep">{session.user?.name}</h2>
-              <p className="font-sans text-sm text-ira-deep/60">{session.user?.email}</p>
-            </div>
-            <div className="pt-6 border-t border-ira-deep/10 space-y-4">
-              <Link href="/skin-ai" className="flex items-center text-sm font-sans text-ira-deep hover:text-ira-warm-tan transition-colors">
-                <Heart className="mr-3" size={18} /> Re-take AI Analysis
-              </Link>
-              <Link href="/skin-quiz" className="flex items-center text-sm font-sans text-ira-deep hover:text-ira-warm-tan transition-colors">
-                <User className="mr-3" size={18} /> Update Skin Quiz
-              </Link>
-            </div>
-          </motion.div>
+          </div>
 
           {/* Main Content Area */}
-          <div className="md:col-span-2 space-y-8">
+          <div className="flex-1 min-h-[400px]">
             
-            {/* Active Routine (Mocked) */}
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="bg-white rounded-2xl p-8 shadow-sm border border-ira-deep/5"
-            >
-              <h3 className="font-display text-2xl text-ira-deep mb-6">Your Current Regimen</h3>
-              <div className="bg-ira-beige/30 rounded-xl p-6 mb-6">
-                <p className="font-sans text-ira-deep/70 italic mb-4">&quot;Based on your latest AI Analysis, we are prioritizing hydration and barrier repair.&quot;</p>
-                <div className="space-y-3">
-                  <div className="flex items-center gap-3"><span className="text-xs uppercase tracking-widest bg-white px-2 py-1 rounded shadow-sm text-ira-deep">AM</span> <span className="font-sans text-ira-deep">Luminous Hydration Serum</span></div>
-                  <div className="flex items-center gap-3"><span className="text-xs uppercase tracking-widest bg-white px-2 py-1 rounded shadow-sm text-ira-deep">PM</span> <span className="font-sans text-ira-deep">Barrier Restore Cream</span></div>
+            {activeTab === "profile" && (
+              <motion.div 
+                key="profile"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="space-y-8"
+              >
+                <div className="bg-white rounded-2xl p-8 shadow-sm border border-ira-deep/5 flex items-center gap-6">
+                  <div className="w-20 h-20 bg-ira-beige rounded-full overflow-hidden shrink-0">
+                    {session.user?.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={session.user.image} alt="Profile" className="w-full h-full object-cover" />
+                    ) : (
+                      <User className="w-full h-full p-4 text-ira-deep/20" />
+                    )}
+                  </div>
+                  <div>
+                    <h2 className="font-display text-2xl text-ira-deep mb-1">{session.user?.name}</h2>
+                    <p className="font-sans text-ira-deep/60">{session.user?.email}</p>
+                  </div>
                 </div>
-              </div>
-              <Link href="/shop" className={buttonVariants({ variant: "primary" })}>
-                Shop Recommended Replacements
-              </Link>
-            </motion.div>
 
-            {/* Order History (Mocked) */}
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="bg-white rounded-2xl p-8 shadow-sm border border-ira-deep/5"
-            >
-              <h3 className="font-display text-2xl text-ira-deep mb-6">Recent Orders</h3>
-              <div className="space-y-4">
-                {/* Mock Order 1 */}
-                <div className="flex items-center justify-between p-4 border border-ira-deep/10 rounded-xl">
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-ira-beige rounded-md flex items-center justify-center">
-                      <Package className="text-ira-deep/40" size={20} />
-                    </div>
-                    <div>
-                      <p className="font-sans text-ira-deep font-medium">Order #IRA-8492</p>
-                      <p className="font-sans text-xs text-ira-deep/60">Placed on Oct 12, 2026</p>
+                {/* Active Routine (Mocked) */}
+                <div className="bg-white rounded-2xl p-8 shadow-sm border border-ira-deep/5">
+                  <h3 className="font-display text-2xl text-ira-deep mb-6">Your Current Regimen</h3>
+                  <div className="bg-ira-beige/30 rounded-xl p-6 mb-6">
+                    <p className="font-sans text-ira-deep/70 italic mb-4">&quot;Based on your latest AI Analysis, we are prioritizing hydration and barrier repair.&quot;</p>
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-3"><span className="text-xs uppercase tracking-widest bg-white px-2 py-1 rounded shadow-sm text-ira-deep">AM</span> <span className="font-sans text-ira-deep">Luminous Hydration Serum</span></div>
+                      <div className="flex items-center gap-3"><span className="text-xs uppercase tracking-widest bg-white px-2 py-1 rounded shadow-sm text-ira-deep">PM</span> <span className="font-sans text-ira-deep">Barrier Restore Cream</span></div>
                     </div>
                   </div>
-                  <div className="text-right">
-                    <p className="font-sans text-ira-deep">$84.00</p>
-                    <p className="font-sans text-xs text-green-600">Delivered</p>
+                  <div className="flex gap-4">
+                    <Link href="/shop" className={buttonVariants({ variant: "primary" })}>
+                      Shop Recommended Replacements
+                    </Link>
+                    <Link href="/skin-ai" className={buttonVariants({ variant: "outline" })}>
+                      <Heart className="mr-2" size={16} /> Re-take Analysis
+                    </Link>
                   </div>
                 </div>
-                
-                {/* Empty State */}
-                <Button variant="outline" className="w-full">View All Orders</Button>
-              </div>
-            </motion.div>
+              </motion.div>
+            )}
+
+            {activeTab === "orders" && (
+              <motion.div 
+                key="orders"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="bg-white rounded-2xl p-8 shadow-sm border border-ira-deep/5"
+              >
+                <h3 className="font-display text-2xl text-ira-deep mb-6">Order History</h3>
+                <div className="space-y-4">
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 border border-ira-deep/10 rounded-xl gap-4">
+                    <div className="flex items-center gap-4">
+                      <div className="w-12 h-12 bg-ira-beige rounded-md flex items-center justify-center shrink-0">
+                        <Package className="text-ira-deep/40" size={20} />
+                      </div>
+                      <div>
+                        <p className="font-sans text-ira-deep font-medium">Order #IRA-8492</p>
+                        <p className="font-sans text-xs text-ira-deep/60">Placed on Oct 12, 2026</p>
+                      </div>
+                    </div>
+                    <div className="text-left sm:text-right w-full sm:w-auto flex justify-between sm:block">
+                      <p className="font-sans text-ira-deep font-medium">$84.00</p>
+                      <p className="font-sans text-xs text-green-600 font-medium">Delivered</p>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+
+            {activeTab === "addresses" && (
+              <motion.div 
+                key="addresses"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="bg-white rounded-2xl p-8 shadow-sm border border-ira-deep/5"
+              >
+                <div className="flex justify-between items-center mb-6">
+                  <h3 className="font-display text-2xl text-ira-deep">Saved Addresses</h3>
+                  <Button variant="outline" size="sm">Add New</Button>
+                </div>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div className="p-5 border border-ira-deep/10 rounded-xl relative">
+                    <div className="absolute top-4 right-4 text-xs font-semibold uppercase tracking-wider text-ira-sage bg-ira-sage/10 px-2 py-1 rounded">Default</div>
+                    <p className="font-sans font-medium text-ira-deep mb-1">{session.user?.name || "Jane Doe"}</p>
+                    <p className="font-sans text-sm text-ira-deep/70 mb-4">123 Skincare Ave<br/>Suite 400<br/>New York, NY 10001<br/>United States</p>
+                    <div className="flex gap-3">
+                      <button className="text-sm font-medium text-ira-deep underline underline-offset-2">Edit</button>
+                      <button className="text-sm font-medium text-red-500 underline underline-offset-2">Delete</button>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+
+            {activeTab === "payment" && (
+              <motion.div 
+                key="payment"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="bg-white rounded-2xl p-8 shadow-sm border border-ira-deep/5"
+              >
+                <div className="flex justify-between items-center mb-6">
+                  <h3 className="font-display text-2xl text-ira-deep">Payment Methods</h3>
+                  <Button variant="outline" size="sm">Add New</Button>
+                </div>
+                <div className="space-y-4">
+                  <div className="p-5 border border-ira-deep/10 rounded-xl flex items-center justify-between">
+                    <div className="flex items-center gap-4">
+                      <div className="w-12 h-8 bg-slate-100 rounded border border-slate-200 flex items-center justify-center text-xs font-bold text-slate-500 italic">VISA</div>
+                      <div>
+                        <p className="font-sans font-medium text-ira-deep">Visa ending in 4242</p>
+                        <p className="font-sans text-xs text-ira-deep/60">Expires 12/2028</p>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-xs font-semibold uppercase tracking-wider text-ira-sage bg-ira-sage/10 px-2 py-1 rounded inline-block mb-2">Default</div>
+                      <div className="flex gap-3 justify-end">
+                        <button className="text-sm font-medium text-red-500 underline underline-offset-2">Remove</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            )}
 
           </div>
         </div>

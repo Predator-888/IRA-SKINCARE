@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
-import { ShoppingBag, Menu, X, Search } from "lucide-react";
+import { ShoppingBag, Menu, X, Search, User } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { useCartStore } from "@/store/useCartStore";
 import { useSession, signIn, signOut } from "next-auth/react";
@@ -61,7 +61,10 @@ export function Navbar() {
           <div className="flex items-center gap-4 z-50">
             {session ? (
               <div className="hidden md:flex items-center gap-3">
-                <span className="text-sm font-sans text-ira-deep/80">Hi, {session.user?.name?.split(' ')[0]}</span>
+                <Link href="/account" className="flex items-center gap-2 text-sm font-sans font-medium text-ira-deep hover:text-ira-warm-tan transition-colors">
+                  <User size={18} />
+                  <span>Account</span>
+                </Link>
                 <Button variant="ghost" size="sm" onClick={() => signOut()}>
                   Log Out
                 </Button>
