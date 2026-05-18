@@ -21,19 +21,26 @@ export async function POST(req: Request) {
       return new NextResponse('No items in checkout', { status: 400 });
     }
 
-    const line_items = items.map((item: CartItem) => ({
-      price_data: {
-        currency: 'usd',
-        product_data: {
-          name: item.name,
-          images: [item.image],
-        },
-        unit_amount: item.price * 100, // Stripe expects amounts in cents
-      },
-      quantity: item.quantity,
-    }));
-
     const origin = req.headers.get('origin') || process.env.NEXT_PUBLIC_APP_URL || process.env.NEXTAUTH_URL || 'http://localhost:3000';
+
+    const line_items = items.map((item: CartItem) => {
+      let imageUrl = item.image;
+      if (imageUrl && imageUrl.startsWith('/')) {
+        imageUrl = `${origin}${imageUrl}`;
+      }
+
+      return {
+        price_data: {
+          currency: 'usd',
+          product_data: {
+            name: item.name,
+            images: imageUrl ? [imageUrl] : [],
+          },
+          unit_amount: item.price * 100, // Stripe expects amounts in cents
+        },
+        quantity: item.quantity,
+      };
+    });
 
     // Create Checkout Session
     const session = await stripe.checkout.sessions.create({
