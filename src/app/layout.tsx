@@ -44,6 +44,8 @@ import { Footer } from "@/components/layout/Footer";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { ChatBot } from "@/components/ui/ChatBot";
 import { AuthProvider } from "@/components/providers/AuthProvider";
+import { PostHogProvider } from "@/components/providers/PostHogProvider";
+import { Analytics } from "@vercel/analytics/react";
 
 export default function RootLayout({
   children,
@@ -55,13 +57,16 @@ export default function RootLayout({
       <body
         className={`${cormorant.variable} ${playfair.variable} ${dmsans.variable} font-sans bg-ira-cream text-ira-deep antialiased selection:bg-ira-blush selection:text-ira-deep min-h-screen flex flex-col`}
       >
-        <AuthProvider>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <CartDrawer />
-          <ChatBot />
-          <Footer />
-        </AuthProvider>
+        <PostHogProvider>
+          <AuthProvider>
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            <CartDrawer />
+            <ChatBot />
+            <Footer />
+          </AuthProvider>
+        </PostHogProvider>
+        <Analytics />
       </body>
     </html>
   );

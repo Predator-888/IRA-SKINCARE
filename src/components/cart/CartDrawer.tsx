@@ -6,11 +6,18 @@ import { X, Minus, Plus, ShoppingBag } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Button, buttonVariants } from "@/components/ui/Button";
+import { usePostHog } from "posthog-js/react";
 
 export function CartDrawer() {
   const { isOpen, toggleCart, items, removeItem, updateQuantity, getCartTotal } = useCartStore();
+  const posthog = usePostHog();
 
   const handleCheckout = async () => {
+    posthog?.capture('Checkout Initiated', {
+      cart_total: getCartTotal(),
+      item_count: items.reduce((acc, item) => acc + item.quantity, 0),
+    });
+
     try {
       const response = await fetch('/api/checkout', {
         method: 'POST',

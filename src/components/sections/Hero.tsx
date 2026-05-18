@@ -23,6 +23,7 @@ export function Hero() {
           loop 
           muted 
           playsInline
+          onError={(e) => (e.currentTarget.style.display = 'none')}
           className="absolute inset-0 w-full h-full object-cover"
         />
       </motion.div>

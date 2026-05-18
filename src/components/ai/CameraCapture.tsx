@@ -6,6 +6,7 @@ import { Camera, Upload, Sparkles, AlertCircle, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import Image from "next/image";
 import { AnalysisDashboard } from "./AnalysisDashboard";
+import { usePostHog } from "posthog-js/react";
 
 export function CameraCapture() {
   const [file, setFile] = useState<File | null>(null);
@@ -14,6 +15,7 @@ export function CameraCapture() {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [analysisResult, setAnalysisResult] = useState<any | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const posthog = usePostHog();
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
@@ -33,6 +35,8 @@ export function CameraCapture() {
 
   const handleAnalyze = async () => {
     if (!file) return;
+
+    posthog?.capture('AI Analysis Started');
 
     try {
       setIsAnalyzing(true);
@@ -69,6 +73,7 @@ export function CameraCapture() {
       }
 
       const result = await response.json();
+      posthog?.capture('AI Analysis Completed');
       setAnalysisResult(result);
 
     } catch (err: unknown) {

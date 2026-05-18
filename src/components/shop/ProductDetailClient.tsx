@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { usePostHog } from "posthog-js/react";
 import { motion } from "framer-motion";
 import { useCartStore } from "@/store/useCartStore";
 import { Product, products } from "@/lib/data/products";
@@ -20,6 +21,15 @@ interface Props {
 export function ProductDetailClient({ product }: Props) {
   const [activeImage, setActiveImage] = useState(product.image);
   const addItem = useCartStore((state) => state.addItem);
+  const posthog = usePostHog();
+
+  useEffect(() => {
+    posthog?.capture('Product Viewed', {
+      product_id: product.id,
+      product_name: product.name,
+      product_price: product.price,
+    });
+  }, [product, posthog]);
 
   const suggestedProducts = products.filter(p => p.id !== product.id).slice(0, 2);
 
@@ -30,6 +40,12 @@ export function ProductDetailClient({ product }: Props) {
       price: product.price,
       image: product.image,
       slug: product.slug,
+    });
+    
+    posthog?.capture('Added to Cart', {
+      product_id: product.id,
+      product_name: product.name,
+      product_price: product.price,
     });
   };
 
@@ -55,6 +71,7 @@ export function ProductDetailClient({ product }: Props) {
                 alt={product.name}
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-110"
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 priority
               />
             </motion.div>
@@ -65,7 +82,7 @@ export function ProductDetailClient({ product }: Props) {
                   onClick={() => setActiveImage(img)}
                   className={`relative w-24 h-24 rounded-md overflow-hidden border-2 transition-all ${activeImage === img ? 'border-ira-deep' : 'border-transparent opacity-60 hover:opacity-100'}`}
                 >
-                  <Image src={img} alt={`Thumbnail ${i + 1}`} fill className="object-cover" />
+                  <Image src={img} alt={`Thumbnail ${i + 1}`} fill className="object-cover" sizes="96px" />
                 </button>
               ))}
             </div>
@@ -158,7 +175,7 @@ export function ProductDetailClient({ product }: Props) {
             {suggestedProducts.map(p => (
               <Link href={`/shop/${p.slug}`} key={p.id} className="group border border-ira-deep/10 bg-white rounded-2xl p-6 hover:border-ira-deep/30 transition-colors flex gap-6 items-center">
                 <div className="relative w-24 h-24 bg-ira-beige rounded-lg overflow-hidden shrink-0">
-                  <Image src={p.image} alt={p.name} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <Image src={p.image} alt={p.name} fill className="object-cover group-hover:scale-105 transition-transform duration-500" sizes="96px" />
                 </div>
                 <div>
                   <h3 className="font-display text-xl text-ira-deep mb-1">{p.name}</h3>

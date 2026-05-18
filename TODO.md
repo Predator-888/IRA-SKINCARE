@@ -20,33 +20,33 @@ Based on the Product Requirements Document (PRD v1.0), here is the prioritized, 
   - [ ] Skin Quiz promo & Testimonials sections
 
 ## Phase 2: Core Pages & E-Commerce
-- [ ] Set up Zustand for lightweight state management (Cart)
-- [ ] Build the Shop Page (`/shop`)
-  - [ ] Implement filter bar (Skin Type, Concern, Price Range, Brand Tier)
-  - [ ] Build the product grid with animated load-in and hover states
-  - [ ] Add sorting functionality
-- [ ] Build the Product Detail Page (`/shop/[slug]`)
-  - [ ] Implement cinematic full-width product image zoom
-  - [ ] Add animated ingredient highlight breakdown
-  - [ ] Implement "Is this right for my skin?" integration link
-- [ ] Implement the Cart interface
-- [ ] Set up Stripe integration for payments (Checkout)
-- [ ] Implement User Authentication via NextAuth.js (Google + Email)
+- [x] Set up Zustand for lightweight state management (Cart)
+- [x] Build the Shop Page (`/shop`)
+  - [x] Implement filter bar (Skin Type, Concern, Price Range, Brand Tier)
+  - [x] Build the product grid with animated load-in and hover states
+  - [x] Add sorting functionality
+- [x] Build the Product Detail Page (`/shop/[slug]`)
+  - [x] Implement cinematic full-width product image zoom
+  - [x] Add animated ingredient highlight breakdown
+  - [x] Implement "Is this right for my skin?" integration link
+- [x] Implement the Cart interface
+- [x] Set up Stripe integration for payments (Checkout)
+- [x] Implement User Authentication via NextAuth.js (Google + Email)
 
 ## Phase 3: AI & Personalization (Core Differentiators)
-- [ ] Configure Supabase (Database setup, Storage buckets for photo uploads)
-- [ ] Build the AI Skin Analysis Tool (`/skin-ai`)
-  - [ ] Create consent and camera access UI
-  - [ ] Implement photo upload to Supabase Storage
-  - [ ] Build "Analyzing" ambient loading screen
-  - [ ] Integrate Claude Vision API to process images (identify tone, texture, concerns)
-  - [ ] Generate dynamic results dashboard (Skin score, routine, product recommendations)
-- [ ] Build the Interactive Skin Quiz (`/skin-quiz`)
-  - [ ] Develop 6-8 animated question screens with progress bar
-  - [ ] Build Skin Profile Card results page
-- [ ] Build User Account Dashboard (`/account`)
-  - [ ] Allow users to save skin analysis results and track routines
-  - [ ] View order history
+- [x] Configure Supabase (Database setup, Storage buckets for photo uploads)
+- [x] Build the AI Skin Analysis Tool (`/skin-ai`)
+  - [x] Create consent and camera access UI
+  - [x] Implement photo upload to Supabase Storage
+  - [x] Build "Analyzing" ambient loading screen
+  - [x] Integrate Claude Vision API to process images (identify tone, texture, concerns)
+  - [x] Generate dynamic results dashboard (Skin score, routine, product recommendations)
+- [x] Build the Interactive Skin Quiz (`/skin-quiz`)
+  - [x] Develop 6-8 animated question screens with progress bar
+  - [x] Build Skin Profile Card results page
+- [x] Build User Account Dashboard (`/account`)
+  - [x] Allow users to save skin analysis results and track routines
+  - [x] View order history
 
 ## Phase 4: Content & Polish
 - [x] Set up Sanity.io CMS for blog management
