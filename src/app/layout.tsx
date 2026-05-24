@@ -37,6 +37,9 @@ export const metadata: Metadata = {
     title: 'IRA SKINCARE | Premium AI-Powered Skincare',
     description: 'Bridging the gap between luxury, affordability, and artificial intelligence.',
   },
+  verification: {
+    google: 'is9yCT-JMnMFY9EYh2rX1RziCvwxUbswhumWGeHkHpQ',
+  },
 };
 
 import { Navbar } from "@/components/layout/Navbar";
