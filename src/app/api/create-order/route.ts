@@ -38,7 +38,7 @@ export async function POST(req: Request) {
 
     const order = await razorpay.orders.create({
       amount: amountInSubunits,
-      currency: 'USD',
+      currency: 'INR',
       receipt: receipt,
     });
 
@@ -49,9 +49,9 @@ export async function POST(req: Request) {
     });
   } catch (error: unknown) {
     console.error('Razorpay Create Order Error:', error);
-    
+
     const err = error as { statusCode?: number; message?: string };
-    
+
     // Check for auth failures or standard status codes
     if (err.statusCode === 401 || (err.message && err.message.toLowerCase().includes('auth'))) {
       return new NextResponse('Razorpay authentication failed', { status: 401 });

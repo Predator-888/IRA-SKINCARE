@@ -1,0 +1,4 @@
+TEST_CARD=
+4111 1111 1111 1111 · CVV: 123 · Expiry: 12/26
+TEST_UPI=
+test@razorpay
