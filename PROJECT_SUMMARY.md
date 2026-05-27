@@ -22,7 +22,7 @@ We built IRA Skincare using a robust, modern web development stack designed for 
 * **Google OAuth**: Integrated to allow users to sign in quickly using their existing Google accounts.
 
 ### Payments & CMS
-* **Stripe**: The payment processing engine powering the secure, seamless checkout experience.
+* **Razorpay**: The payment processing engine powering the secure, seamless checkout experience.
 * **Sanity CMS**: A headless content management system used to power our ingredient-focused blog, allowing for easy content updates without code changes.
 
 ### AI & Analytics
@@ -39,7 +39,7 @@ We built IRA Skincare using a robust, modern web development stack designed for 
 4. **E-Commerce Functionality**: 
    - Dynamic product catalog (`/shop`).
    - Slide-out Cart Drawer with real-time updates.
-   - Secure Stripe Checkout integration.
+   - Secure Razorpay Standard Checkout integration.
 5. **Interactive UI Components**:
    - **Before-After Slider**: A visually engaging component allowing users to drag a slider to compare skin progression images.
    - **Customer Support Chatbot**: An AI-driven chat interface to help users with common questions and product inquiries.
@@ -57,7 +57,7 @@ While the core platform is robust, there are several avenues for future enhancem
 - **Unit Testing**: Add **Jest** and **React Testing Library** for individual UI components (like the Before-After slider or routine builder logic).
 
 ### 2. Feature Expansions
-- **Subscription Model**: Allow users to subscribe to their favorite products for recurring deliveries, integrating Stripe Billing.
+- **Subscription Model**: Allow users to subscribe to their favorite products for recurring deliveries, integrating Razorpay Subscriptions.
 - **User Reviews & Ratings**: Implement a system for users to leave verified reviews on product pages to build trust and social proof.
 - **Skin Progress Tracker**: Enhance the AI analysis feature by allowing users to save weekly photos to a timeline in their dashboard, visually tracking the efficacy of their routine over time.
 - **Loyalty Program**: Introduce a points-based rewards system to encourage repeat purchases.

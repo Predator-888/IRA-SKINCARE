@@ -65,7 +65,7 @@ IRA SKINCARE is a Gen Z-first skincare brand that bridges the gap between luxury
 | Runtime          | **Node.js + Next.js API Routes**  | Unified codebase, serverless-ready                            |
 | Database         | **Supabase (PostgreSQL)**         | Auth, real-time, storage for AI image uploads                 |
 | Auth             | **NextAuth.js**                   | Social login (Google) + email — ideal for Gen Z               |
-| Payments         | **Stripe**                        | Best-in-class, global, with Gen Z-friendly options (UPI, etc) |
+| Payments         | **Razorpay**                      | Best-in-class, global, with Gen Z-friendly options (UPI, Netbanking, Cards, etc) |
 | CMS (Blog)       | **Sanity.io**                     | Headless, real-time, structured content                       |
 
 ### AI Skin Analysis
@@ -97,7 +97,7 @@ IRA SKINCARE
 ├── /blog ──────────── Blog & Skin Tips
 │   └── /blog/[slug] ─ Blog Article Page
 ├── /cart ──────────── Cart
-├── /checkout ──────── Checkout (Stripe)
+├── /checkout ──────── Checkout (Razorpay)
 ├── /account ───────── User Account / Routine Tracker
 └── /about ─────────── Brand Story (optional v2)
 ```
@@ -336,7 +336,7 @@ Step 5 → Save results / Create account to track skin over time
 ### Phase 2 — Core Pages (Weeks 4–6)
 - Shop page + product grid + filters
 - Product Detail Page
-- Cart + Checkout (Stripe integration)
+- Cart + Checkout (Razorpay integration)
 - User auth (NextAuth)
 
 ### Phase 3 — AI & Personalization (Weeks 7–9)

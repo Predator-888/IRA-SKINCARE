@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @typescript-eslint/no-explicit-any */
 
 import { useCartStore } from "@/store/useCartStore";
 import { motion, AnimatePresence } from "framer-motion";
@@ -9,7 +10,7 @@ import { Button, buttonVariants } from "@/components/ui/Button";
 import { usePostHog } from "posthog-js/react";
 
 export function CartDrawer() {
-  const { isOpen, toggleCart, items, removeItem, updateQuantity, getCartTotal } = useCartStore();
+  const { isOpen, toggleCart, items, removeItem, updateQuantity, getCartTotal, clearCart } = useCartStore();
   const posthog = usePostHog();
 
   const handleCheckout = async () => {
@@ -19,7 +20,8 @@ export function CartDrawer() {
     });
 
     try {
-      const response = await fetch('/api/checkout', {
+      // 1. Create order on the backend
+      const response = await fetch('/api/create-order', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -28,14 +30,97 @@ export function CartDrawer() {
       });
 
       if (!response.ok) {
-        throw new Error('Network response was not ok');
+        const errorMsg = await response.text();
+        throw new Error(errorMsg || 'Failed to create Razorpay order');
       }
 
-      const { url } = await response.json();
-      window.location.href = url;
-    } catch (error) {
+      const { order_id, amount, currency } = await response.json();
+
+      // Ensure Razorpay SDK is loaded
+      if (!(window as any).Razorpay) {
+        throw new Error('Razorpay SDK failed to load. Please refresh the page.');
+      }
+
+      // 2. Open Razorpay Standard Checkout modal
+      const options = {
+        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || 'rzp_test_SuGf437Y77Ov3x',
+        amount: amount,
+        currency: currency,
+        name: "IRA SKINCARE",
+        description: "Premium Skincare Products",
+        image: "/favicon.ico",
+        order_id: order_id,
+        handler: async function (paymentResponse: any) {
+          try {
+            // 3. Verify payment signature on the backend
+            const verifyResponse = await fetch('/api/verify-payment', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                razorpay_payment_id: paymentResponse.razorpay_payment_id,
+                razorpay_order_id: paymentResponse.razorpay_order_id,
+                razorpay_signature: paymentResponse.razorpay_signature,
+              }),
+            });
+
+            if (!verifyResponse.ok) {
+              const verifyError = await verifyResponse.text();
+              throw new Error(verifyError || 'Payment verification failed');
+            }
+
+            const verifyResult = await verifyResponse.json();
+            if (verifyResult.verified) {
+              posthog?.capture('Checkout Successful', {
+                order_id: order_id,
+                amount: amount / 100,
+              });
+
+              // Clear cart and close drawer
+              clearCart();
+              toggleCart();
+
+              // Redirect to success page
+              window.location.href = `/checkout/success?session_id=${order_id}`;
+            } else {
+              alert('Payment verification failed. Please contact support.');
+            }
+          } catch (verifyError: any) {
+            console.error('Verification error:', verifyError);
+            alert(`Payment verification error: ${verifyError.message || 'Verification failed'}`);
+          }
+        },
+        modal: {
+          ondismiss: function () {
+            posthog?.capture('Checkout Cancelled', {
+              order_id: order_id,
+            });
+            console.log('Razorpay modal dismissed by user');
+          },
+        },
+        prefill: {
+          name: '',
+          email: '',
+          contact: '',
+        },
+        theme: {
+          color: '#2C1810', // ira-deep premium color
+        },
+      };
+
+      const rzp = new (window as any).Razorpay(options);
+
+      // Handle payment failed event
+      rzp.on('payment.failed', function (paymentFailedResponse: any) {
+        console.error('Payment failed:', paymentFailedResponse.error);
+        alert(`Payment failed: ${paymentFailedResponse.error.description || 'Reason unknown'}`);
+      });
+
+      rzp.open();
+    } catch (error: any) {
       console.error('Error during checkout:', error);
-      alert('Checkout failed. Please try again.');
+      alert(error.message || 'Checkout failed. Please try again.');
     }
   };
 
