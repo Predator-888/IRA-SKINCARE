@@ -1,7 +1,9 @@
 import { createClient } from "@supabase/supabase-js";
-import { Adapter } from "next-auth/adapters";
+import { Adapter, AdapterUser, AdapterSession, VerificationToken } from "next-auth/adapters";
 
-export function isDate(value: any): value is Date {
+type AdapterMethodParam<K extends keyof Adapter> = Parameters<Required<Adapter>[K]>[0];
+
+export function isDate(value: unknown): value is Date {
   return (
     value instanceof Date ||
     (typeof value === "string" &&
@@ -12,7 +14,7 @@ export function isDate(value: any): value is Date {
 
 export function format<T>(obj: T): T {
   if (!obj) return obj;
-  const newObj = { ...obj } as any;
+  const newObj = { ...obj } as Record<string, unknown>;
   for (const [key, value] of Object.entries(newObj)) {
     if (value === null) {
       delete newObj[key];
@@ -21,7 +23,7 @@ export function format<T>(obj: T): T {
       newObj[key] = new Date(value);
     }
   }
-  return newObj;
+  return newObj as T;
 }
 
 export function SupabasePublicAdapter(options: {
@@ -36,7 +38,7 @@ export function SupabasePublicAdapter(options: {
   });
 
   return {
-    async createUser(user) {
+    async createUser(user: AdapterMethodParam<"createUser">) {
       const { data, error } = await supabase
         .from("users")
         .insert({
@@ -48,7 +50,7 @@ export function SupabasePublicAdapter(options: {
       if (error) throw error;
       return format(data);
     },
-    async getUser(id) {
+    async getUser(id: AdapterMethodParam<"getUser">) {
       const { data, error } = await supabase
         .from("users")
         .select()
@@ -58,7 +60,7 @@ export function SupabasePublicAdapter(options: {
       if (!data) return null;
       return format(data);
     },
-    async getUserByEmail(email) {
+    async getUserByEmail(email: AdapterMethodParam<"getUserByEmail">) {
       const { data, error } = await supabase
         .from("users")
         .select()
@@ -68,7 +70,7 @@ export function SupabasePublicAdapter(options: {
       if (!data) return null;
       return format(data);
     },
-    async getUserByAccount({ providerAccountId, provider }) {
+    async getUserByAccount({ providerAccountId, provider }: AdapterMethodParam<"getUserByAccount">) {
       const { data, error } = await supabase
         .from("accounts")
         .select("users (*)")
@@ -76,9 +78,9 @@ export function SupabasePublicAdapter(options: {
         .maybeSingle();
       if (error) throw error;
       if (!data || !data.users) return null;
-      return format(data.users as any);
+      return format(data.users as unknown as AdapterUser);
     },
-    async updateUser(user) {
+    async updateUser(user: AdapterMethodParam<"updateUser">) {
       const { data, error } = await supabase
         .from("users")
         .update({
@@ -91,22 +93,22 @@ export function SupabasePublicAdapter(options: {
       if (error) throw error;
       return format(data);
     },
-    async deleteUser(userId) {
+    async deleteUser(userId: AdapterMethodParam<"deleteUser">) {
       const { error } = await supabase.from("users").delete().eq("id", userId);
       if (error) throw error;
     },
-    async linkAccount(account) {
+    async linkAccount(account: AdapterMethodParam<"linkAccount">) {
       const { error } = await supabase.from("accounts").insert(account);
       if (error) throw error;
     },
-    async unlinkAccount({ providerAccountId, provider }) {
+    async unlinkAccount({ providerAccountId, provider }: AdapterMethodParam<"unlinkAccount">) {
       const { error } = await supabase
         .from("accounts")
         .delete()
         .match({ provider, providerAccountId });
       if (error) throw error;
     },
-    async createSession({ sessionToken, userId, expires }) {
+    async createSession({ sessionToken, userId, expires }: AdapterMethodParam<"createSession">) {
       const { data, error } = await supabase
         .from("sessions")
         .insert({ sessionToken, userId, expires: expires.toISOString() })
@@ -115,7 +117,7 @@ export function SupabasePublicAdapter(options: {
       if (error) throw error;
       return format(data);
     },
-    async getSessionAndUser(sessionToken) {
+    async getSessionAndUser(sessionToken: AdapterMethodParam<"getSessionAndUser">) {
       const { data, error } = await supabase
         .from("sessions")
         .select("*, users(*)")
@@ -123,13 +125,13 @@ export function SupabasePublicAdapter(options: {
         .maybeSingle();
       if (error) throw error;
       if (!data) return null;
-      const { users: user, ...session } = data as any;
+      const { users: user, ...session } = data as { users: AdapterUser } & AdapterSession;
       return {
         user: format(user),
         session: format(session),
       };
     },
-    async updateSession(session) {
+    async updateSession(session: AdapterMethodParam<"updateSession">) {
       const { data, error } = await supabase
         .from("sessions")
         .update({
@@ -142,14 +144,14 @@ export function SupabasePublicAdapter(options: {
       if (error) throw error;
       return format(data);
     },
-    async deleteSession(sessionToken) {
+    async deleteSession(sessionToken: AdapterMethodParam<"deleteSession">) {
       const { error } = await supabase
         .from("sessions")
         .delete()
         .eq("sessionToken", sessionToken);
       if (error) throw error;
     },
-    async createVerificationToken(token) {
+    async createVerificationToken(token: AdapterMethodParam<"createVerificationToken">) {
       const { data, error } = await supabase
         .from("verification_tokens")
         .insert({
@@ -159,10 +161,11 @@ export function SupabasePublicAdapter(options: {
         .select()
         .single();
       if (error) throw error;
-      const { id, ...verificationToken } = data as any;
-      return format(verificationToken);
+      const verificationToken = { ...(data as Record<string, unknown>) };
+      delete verificationToken.id;
+      return format(verificationToken as unknown as VerificationToken);
     },
-    async useVerificationToken({ identifier, token }) {
+    async useVerificationToken({ identifier, token }: AdapterMethodParam<"useVerificationToken">) {
       const { data, error } = await supabase
         .from("verification_tokens")
         .delete()
@@ -171,8 +174,9 @@ export function SupabasePublicAdapter(options: {
         .maybeSingle();
       if (error) throw error;
       if (!data) return null;
-      const { id, ...verificationToken } = data as any;
-      return format(verificationToken);
+      const verificationToken = { ...(data as Record<string, unknown>) };
+      delete verificationToken.id;
+      return format(verificationToken as unknown as VerificationToken);
     },
   };
 }
