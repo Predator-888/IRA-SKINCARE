@@ -178,7 +178,7 @@ export function CartDrawer() {
                           <X size={16} />
                         </button>
                       </div>
-                      <p className="font-sans text-sm text-ira-deep/70 mb-3">${item.price}</p>
+                      <p className="font-sans text-sm text-ira-deep/70 mb-3">₹{item.price}</p>
                       
                       <div className="flex items-center gap-3 bg-white w-fit px-2 py-1 rounded-sm border border-ira-deep/10">
                         <button onClick={() => updateQuantity(item.id, item.quantity - 1)} className="text-ira-deep/60 hover:text-ira-deep">
@@ -200,7 +200,7 @@ export function CartDrawer() {
               <div className="p-6 border-t border-ira-deep/10 bg-white">
                 <div className="flex justify-between items-center mb-6">
                   <span className="font-sans text-ira-deep/80">Subtotal</span>
-                  <span className="font-display text-2xl text-ira-deep">${getCartTotal()}</span>
+                  <span className="font-display text-2xl text-ira-deep">₹{getCartTotal()}</span>
                 </div>
                 <p className="text-xs text-ira-deep/60 mb-4 text-center font-sans">
                   Shipping & taxes calculated at checkout.

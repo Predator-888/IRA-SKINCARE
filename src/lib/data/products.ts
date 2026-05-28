@@ -17,10 +17,31 @@ export interface Product {
 
 export const products: Product[] = [
   {
+    "id": "prod_test_1rs",
+    "name": "₹1 Razorpay Live Test Product",
+    "slug": "razorpay-test-product",
+    "price": 1,
+    "tier": "Budget",
+    "skinType": [
+      "All"
+    ],
+    "concerns": [
+      "Texture"
+    ],
+    "description": "A special 1 Rupee product created to safely test live Razorpay payments and bank transfers. Purchasing this will trigger a real 1 INR transaction.",
+    "ingredients": [
+      "Water",
+      "Safety test essence"
+    ],
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "hoverImage": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800",
+    "inStock": true
+  },
+  {
     "id": "prod_1",
     "name": "Clarifying Gel Cleanser",
     "slug": "clarifying-gel-cleanser",
-    "price": 35,
+    "price": 499,
     "tier": "Premium",
     "skinType": [
       "All"
@@ -43,7 +64,7 @@ export const products: Product[] = [
     "id": "prod_2",
     "name": "Hydrating Milk Cleanser",
     "slug": "hydrating-milk-cleanser",
-    "price": 51,
+    "price": 699,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -66,7 +87,7 @@ export const products: Product[] = [
     "id": "prod_3",
     "name": "Luminous Hydration Serum",
     "slug": "luminous-hydration-serum",
-    "price": 40,
+    "price": 599,
     "tier": "Premium",
     "skinType": [
       "All"
@@ -89,7 +110,7 @@ export const products: Product[] = [
     "id": "prod_4",
     "name": "Vitamin C Glow Serum",
     "slug": "vitamin-c-glow-serum",
-    "price": 54,
+    "price": 799,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -112,7 +133,7 @@ export const products: Product[] = [
     "id": "prod_5",
     "name": "Barrier Restore Cream",
     "slug": "barrier-restore-cream",
-    "price": 41,
+    "price": 599,
     "tier": "Premium",
     "skinType": [
       "All"
@@ -135,7 +156,7 @@ export const products: Product[] = [
     "id": "prod_6",
     "name": "Water Gel Moisturizer",
     "slug": "water-gel-moisturizer",
-    "price": 25,
+    "price": 399,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -158,7 +179,7 @@ export const products: Product[] = [
     "id": "prod_7",
     "name": "Daily Shield SPF 50",
     "slug": "daily-shield-spf-50",
-    "price": 24,
+    "price": 349,
     "tier": "Premium",
     "skinType": [
       "All"
@@ -181,7 +202,7 @@ export const products: Product[] = [
     "id": "prod_8",
     "name": "Matte Mineral SPF 30",
     "slug": "matte-mineral-spf-30",
-    "price": 19,
+    "price": 299,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -204,7 +225,7 @@ export const products: Product[] = [
     "id": "prod_9",
     "name": "Calm & Balance Toner",
     "slug": "calm--balance-toner",
-    "price": 19,
+    "price": 299,
     "tier": "Premium",
     "skinType": [
       "All"
@@ -227,7 +248,7 @@ export const products: Product[] = [
     "id": "prod_10",
     "name": "Face mask",
     "slug": "face-mask",
-    "price": 16,
+    "price": 249,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -248,7 +269,7 @@ export const products: Product[] = [
     "id": "prod_11",
     "name": "Ice roller",
     "slug": "ice-roller",
-    "price": 10,
+    "price": 149,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -269,7 +290,7 @@ export const products: Product[] = [
     "id": "prod_12",
     "name": "Lip Scrub",
     "slug": "lip-scrub",
-    "price": 35,
+    "price": 499,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -290,7 +311,7 @@ export const products: Product[] = [
     "id": "prod_13",
     "name": "Pore Strip",
     "slug": "pore-strip",
-    "price": 20,
+    "price": 299,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -311,7 +332,7 @@ export const products: Product[] = [
     "id": "prod_14",
     "name": "Retinol cream",
     "slug": "retinol-cream",
-    "price": 19,
+    "price": 299,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -332,7 +353,7 @@ export const products: Product[] = [
     "id": "prod_15",
     "name": "Eye Cream",
     "slug": "eye-cream",
-    "price": 25,
+    "price": 399,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -353,7 +374,7 @@ export const products: Product[] = [
     "id": "prod_16",
     "name": "Night Cream",
     "slug": "night-cream",
-    "price": 18,
+    "price": 279,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -374,7 +395,7 @@ export const products: Product[] = [
     "id": "prod_17",
     "name": "Exfoliator",
     "slug": "exfoliator",
-    "price": 34,
+    "price": 499,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -395,7 +416,7 @@ export const products: Product[] = [
     "id": "prod_18",
     "name": "Facial Oil",
     "slug": "facial-oil",
-    "price": 23,
+    "price": 349,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -416,7 +437,7 @@ export const products: Product[] = [
     "id": "prod_19",
     "name": "Face Mist",
     "slug": "face-mist",
-    "price": 35,
+    "price": 499,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -437,7 +458,7 @@ export const products: Product[] = [
     "id": "prod_20",
     "name": "BB Cream",
     "slug": "bb-cream",
-    "price": 32,
+    "price": 449,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -458,7 +479,7 @@ export const products: Product[] = [
     "id": "prod_21",
     "name": "Eye Serum",
     "slug": "eye-serum",
-    "price": 34,
+    "price": 499,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -479,7 +500,7 @@ export const products: Product[] = [
     "id": "prod_22",
     "name": "Facial Essence",
     "slug": "facial-essence",
-    "price": 37,
+    "price": 549,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -500,7 +521,7 @@ export const products: Product[] = [
     "id": "prod_23",
     "name": "Skin balm",
     "slug": "skin-balm",
-    "price": 18,
+    "price": 279,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -521,7 +542,7 @@ export const products: Product[] = [
     "id": "prod_24",
     "name": "AHA Serum",
     "slug": "aha-serum",
-    "price": 33,
+    "price": 499,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -542,7 +563,7 @@ export const products: Product[] = [
     "id": "prod_25",
     "name": "CC Cream",
     "slug": "cc-cream",
-    "price": 33,
+    "price": 499,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -563,7 +584,7 @@ export const products: Product[] = [
     "id": "prod_26",
     "name": "Spot treatment",
     "slug": "spot-treatment",
-    "price": 32,
+    "price": 449,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -584,7 +605,7 @@ export const products: Product[] = [
     "id": "prod_27",
     "name": "Makeup Remover",
     "slug": "makeup-remover",
-    "price": 16,
+    "price": 249,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -605,7 +626,7 @@ export const products: Product[] = [
     "id": "prod_28",
     "name": "Clay Mask",
     "slug": "clay-mask",
-    "price": 15,
+    "price": 229,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -626,7 +647,7 @@ export const products: Product[] = [
     "id": "prod_29",
     "name": "Sheet Mask",
     "slug": "sheet-mask",
-    "price": 18,
+    "price": 279,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -647,7 +668,7 @@ export const products: Product[] = [
     "id": "prod_30",
     "name": "Lip Balm",
     "slug": "lip-balm",
-    "price": 15,
+    "price": 229,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -668,7 +689,7 @@ export const products: Product[] = [
     "id": "prod_31",
     "name": "Face streaming oil",
     "slug": "face-streaming-oil",
-    "price": 20,
+    "price": 299,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -689,7 +710,7 @@ export const products: Product[] = [
     "id": "prod_32",
     "name": "Charcoal Mask",
     "slug": "charcoal-mask",
-    "price": 15,
+    "price": 229,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -710,7 +731,7 @@ export const products: Product[] = [
     "id": "prod_33",
     "name": "Cleansing balm",
     "slug": "cleansing-balm",
-    "price": 33,
+    "price": 499,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -731,7 +752,7 @@ export const products: Product[] = [
     "id": "prod_34",
     "name": "After sun lotion",
     "slug": "after-sun-lotion",
-    "price": 21,
+    "price": 299,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -752,7 +773,7 @@ export const products: Product[] = [
     "id": "prod_35",
     "name": "Skin detox water",
     "slug": "skin-detox-water",
-    "price": 32,
+    "price": 449,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -773,7 +794,7 @@ export const products: Product[] = [
     "id": "prod_36",
     "name": "Calming cream",
     "slug": "calming-cream",
-    "price": 23,
+    "price": 349,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -794,7 +815,7 @@ export const products: Product[] = [
     "id": "prod_37",
     "name": "Whitening lotion",
     "slug": "whitening-lotion",
-    "price": 34,
+    "price": 499,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -815,7 +836,7 @@ export const products: Product[] = [
     "id": "prod_38",
     "name": "Pre-Cleanser",
     "slug": "pre-cleanser",
-    "price": 32,
+    "price": 449,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -836,7 +857,7 @@ export const products: Product[] = [
     "id": "prod_39",
     "name": "Collagen",
     "slug": "collagen",
-    "price": 37,
+    "price": 549,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -857,7 +878,7 @@ export const products: Product[] = [
     "id": "prod_40",
     "name": "Dewy Spray",
     "slug": "dewy-spray",
-    "price": 33,
+    "price": 499,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -878,7 +899,7 @@ export const products: Product[] = [
     "id": "prod_41",
     "name": "Face primer",
     "slug": "face-primer",
-    "price": 28,
+    "price": 399,
     "tier": "Budget",
     "skinType": [
       "All"
@@ -899,7 +920,7 @@ export const products: Product[] = [
     "id": "prod_42",
     "name": "Peel off mask",
     "slug": "peel-off-mask",
-    "price": 39,
+    "price": 599,
     "tier": "Budget",
     "skinType": [
       "All"

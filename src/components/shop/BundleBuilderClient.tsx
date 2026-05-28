@@ -138,7 +138,7 @@ export function BundleBuilderClient({ products }: Props) {
                         </div>
                         <div className="p-4">
                           <h3 className="font-semibold text-ira-deep">{product.name}</h3>
-                          <p className="text-ira-deep/70 mt-1">${product.price}</p>
+                          <p className="text-ira-deep/70 mt-1">₹{product.price}</p>
                         </div>
                       </div>
                     );
@@ -189,7 +189,7 @@ export function BundleBuilderClient({ products }: Props) {
                         {selectedProduct ? (
                           <div className="flex justify-between items-start">
                             <p className="font-medium text-ira-deep text-sm truncate pr-2">{selectedProduct.name}</p>
-                            <p className="text-sm font-semibold">${selectedProduct.price}</p>
+                            <p className="text-sm font-semibold">₹{selectedProduct.price}</p>
                           </div>
                         ) : (
                           <p className="text-sm text-ira-deep/70 italic">Not selected yet</p>
@@ -203,17 +203,17 @@ export function BundleBuilderClient({ products }: Props) {
               <div className="space-y-3 mb-6">
                 <div className="flex justify-between text-ira-deep/70">
                   <span>Subtotal</span>
-                  <span>${getSubtotal().toFixed(2)}</span>
+                  <span>₹{getSubtotal().toFixed(2)}</span>
                 </div>
                 {isComplete && (
                   <div className="flex justify-between text-ira-sage font-medium">
                     <span>Bundle Discount (15%)</span>
-                    <span>-${(getSubtotal() * discount).toFixed(2)}</span>
+                    <span>-₹{(getSubtotal() * discount).toFixed(2)}</span>
                   </div>
                 )}
                 <div className="flex justify-between text-lg font-semibold text-ira-deep pt-3 border-t border-ira-deep/10">
                   <span>Total</span>
-                  <span>${total.toFixed(2)}</span>
+                  <span>₹{total.toFixed(2)}</span>
                 </div>
               </div>
 

@@ -74,7 +74,7 @@ export function ProductCard({ product }: ProductCardProps) {
             className="w-full bg-white text-ira-deep hover:bg-ira-deep hover:text-white"
             onClick={handleAddToCart}
           >
-            Add to Cart - ${product.price}
+            Add to Cart - ₹{product.price}
           </Button>
         </div>
       </Link>
@@ -84,7 +84,7 @@ export function ProductCard({ product }: ProductCardProps) {
         <h3 className="font-display text-xl text-ira-deep mb-1">{product.name}</h3>
         <p className="text-ira-deep/70 text-sm font-sans mb-3 flex-1 line-clamp-2">{product.description}</p>
         <div className="flex items-center justify-between mt-auto">
-          <span className="font-sans font-medium text-ira-deep">${product.price}</span>
+          <span className="font-sans font-medium text-ira-deep">₹{product.price}</span>
           <button 
             onClick={handleAddToCart}
             className="md:hidden text-sm uppercase tracking-widest border-b border-ira-deep text-ira-deep pb-0.5"

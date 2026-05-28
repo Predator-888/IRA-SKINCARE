@@ -173,7 +173,7 @@ export function RoutineBuilderClient({ products }: Props) {
                         <div className="flex-1 flex flex-col justify-center">
                           <p className="text-xs uppercase tracking-wider text-ira-deep/50 font-semibold mb-1">Step {idx + 1}</p>
                           <h3 className="font-semibold text-ira-deep group-hover:text-ira-sage transition-colors">{product.name}</h3>
-                          <p className="text-ira-deep/70 mt-1">${product.price}</p>
+                          <p className="text-ira-deep/70 mt-1">₹{product.price}</p>
                         </div>
                       </Link>
                     ))}
@@ -196,7 +196,7 @@ export function RoutineBuilderClient({ products }: Props) {
                         <div className="flex-1 flex flex-col justify-center">
                           <p className="text-xs uppercase tracking-wider text-ira-deep/50 font-semibold mb-1">Step {idx + 1}</p>
                           <h3 className="font-semibold text-ira-deep group-hover:text-ira-sage transition-colors">{product.name}</h3>
-                          <p className="text-ira-deep/70 mt-1">${product.price}</p>
+                          <p className="text-ira-deep/70 mt-1">₹{product.price}</p>
                         </div>
                       </Link>
                     ))}

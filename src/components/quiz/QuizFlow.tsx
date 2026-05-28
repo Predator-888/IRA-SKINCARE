@@ -92,8 +92,8 @@ export function QuizFlow() {
         focus: finalAnswers.concern,
         lifestyleAdvice: "Drink more water and prioritize sleep to help your skin barrier recover naturally. Your diet and environment play a crucial role in skin health.",
         routine: [
-          { name: "Clarifying Gel Cleanser", price: 18, image: "/products/bestseller_cleanser.png", slug: "clarifying-gel-cleanser", id: "prod_1" },
-          { name: "Luminous Hydration Serum", price: 45, image: "/products/bestseller_serum.png", slug: "luminous-hydration-serum", id: "prod_3" }
+          { name: "Clarifying Gel Cleanser", price: 270, image: "/products/bestseller_cleanser.png", slug: "clarifying-gel-cleanser", id: "prod_1" },
+          { name: "Luminous Hydration Serum", price: 599, image: "/products/bestseller_serum.png", slug: "luminous-hydration-serum", id: "prod_3" }
         ]
       });
     } finally {
@@ -182,7 +182,7 @@ export function QuizFlow() {
                 </div>
                 <div>
                   <h4 className="font-sans font-semibold text-ira-deep text-sm mb-1">{product.name}</h4>
-                  <p className="font-sans text-ira-deep/70 text-sm">${product.price}</p>
+                  <p className="font-sans text-ira-deep/70 text-sm">₹{product.price}</p>
                 </div>
               </div>
             ))}

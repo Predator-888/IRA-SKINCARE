@@ -107,7 +107,7 @@ export function ProductDetailClient({ product }: Props) {
               </div>
 
               <h1 className="text-4xl md:text-5xl font-display text-ira-deep mb-4">{product.name}</h1>
-              <p className="text-2xl font-sans text-ira-deep mb-8">${product.price}</p>
+              <p className="text-2xl font-sans text-ira-deep mb-8">₹{product.price}</p>
 
               <div className="mb-8 border-t border-b border-ira-deep/10 py-6">
                 <p className="text-ira-deep/80 font-sans leading-relaxed text-lg mb-6">
@@ -179,7 +179,7 @@ export function ProductDetailClient({ product }: Props) {
                 </div>
                 <div>
                   <h3 className="font-display text-xl text-ira-deep mb-1">{p.name}</h3>
-                  <p className="font-sans text-ira-deep/70 mb-2">${p.price}</p>
+                  <p className="font-sans text-ira-deep/70 mb-2">₹{p.price}</p>
                   <span className="text-sm font-medium text-ira-deep underline underline-offset-4 decoration-ira-warm-tan decoration-2">Shop Now</span>
                 </div>
               </Link>

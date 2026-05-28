@@ -10,7 +10,7 @@ const MOCK_PRODUCTS = [
     id: 1,
     name: "Hydra Barrier Cream",
     concern: "Dehydration",
-    price: 45,
+    price: 699,
     tier: "Premium",
     image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=800&auto=format&fit=crop",
   },
@@ -18,7 +18,7 @@ const MOCK_PRODUCTS = [
     id: 2,
     name: "Gentle Oat Cleanser",
     concern: "Sensitive",
-    price: 18,
+    price: 299,
     tier: "Budget",
     image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?q=80&w=800&auto=format&fit=crop",
   },
@@ -26,7 +26,7 @@ const MOCK_PRODUCTS = [
     id: 3,
     name: "Vitamin C Brightening Serum",
     concern: "Dullness",
-    price: 55,
+    price: 799,
     tier: "Premium",
     image: "https://images.unsplash.com/photo-1599305090598-fe179d501227?q=80&w=800&auto=format&fit=crop",
   },
@@ -34,7 +34,7 @@ const MOCK_PRODUCTS = [
     id: 4,
     name: "Daily Mineral SPF 30",
     concern: "Protection",
-    price: 22,
+    price: 349,
     tier: "Budget",
     image: "https://images.unsplash.com/photo-1629198688000-71f23e745b6e?q=80&w=800&auto=format&fit=crop",
   },
@@ -88,7 +88,7 @@ export function FeaturedProducts() {
 
                 {/* Quick Add overlay */}
                 <div className="absolute inset-x-4 bottom-4 translate-y-16 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
-                  <Button className="w-full shadow-lg">Quick Add - ${product.price}</Button>
+                  <Button className="w-full shadow-lg">Quick Add - ₹{product.price}</Button>
                 </div>
               </div>
 
@@ -97,7 +97,7 @@ export function FeaturedProducts() {
                   <h3 className="font-heading font-semibold text-lg text-ira-deep group-hover:text-ira-warm-tan transition-colors">
                     {product.name}
                   </h3>
-                  <span className="font-sans font-medium text-ira-deep">${product.price}</span>
+                  <span className="font-sans font-medium text-ira-deep">₹{product.price}</span>
                 </div>
                 <p className="text-sm text-ira-deep/60 font-sans">{product.concern}</p>
               </div>
