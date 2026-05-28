@@ -1,10 +1,10 @@
 import { NextAuthOptions } from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
 import EmailProvider from "next-auth/providers/email";
-import { SupabaseAdapter } from "@auth/supabase-adapter";
+import { SupabasePublicAdapter } from "./supabase-public-adapter";
 
 export const authOptions: NextAuthOptions = {
-  adapter: SupabaseAdapter({
+  adapter: SupabasePublicAdapter({
     url: process.env.NEXT_PUBLIC_SUPABASE_URL || "",
     secret: process.env.SUPABASE_SERVICE_ROLE_KEY || "",
   }),
